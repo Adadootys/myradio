@@ -1214,7 +1214,7 @@
             Minimise
           </button>
           <button type="button" class="btn-yt-toggle" id="btnPipYt" onclick="requestYtPip()">
-            PiP
+            Home / PiP
           </button>
         </div>
 
@@ -1660,30 +1660,32 @@
     }
 
     async function requestYtPip() {
-      // PiP sebenar: cuba pada <video> dalam iframe YouTube (Chrome/Android).
-      // Cross-origin jadi tak selalu boleh capai — fallback ke Minimise terapung.
+      // BETULKAN v1: butang PiP lama cuba requestPictureInPicture() pada
+      // iframe YouTube — itu memang tak boleh. Iframe YouTube adalah
+      // cross-origin, parent page tak boleh capai <video> di dalamnya,
+      // dan YouTube IFrame API sendiri melaporkan PiP sebagai unsupported.
+      // Jadi butang tu sebenarnya cuma minimise dalam app, sebab tu
+      // "macam sama je" bila tekan Home.
+      //
+      // Cara yang Chrome/Android sokong untuk embed YouTube:
+      // 1) Masuk fullscreen dulu — bila video fullscreen dan user tekan
+      //    Home / swipe up, Chrome akan auto-masuk PiP sistem.
+      // 2) Kalau audio berhenti lepas Home, tarik notification shade
+      //    dan tekan Play semula pada notification media — Chrome akan
+      //    sambung main audio di background (Media Session dah dibetulkan
+      //    untuk kawal YouTube, bukan <audio> biasa).
+      const wrap = document.getElementById('ytPlayerWrap');
+      const el = (ytPlayer && ytPlayer.getIframe) ? ytPlayer.getIframe() : wrap;
       try {
-        const iframe = ytPlayer && ytPlayer.getIframe ? ytPlayer.getIframe() : document.querySelector('#ytPlayerWrap iframe');
-        if (iframe) {
-          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-          if (iframe.requestPictureInPicture) {
-            await iframe.requestPictureInPicture();
-            return;
-          }
-          const vid = iframe.contentDocument ? iframe.contentDocument.querySelector('video') : null;
-          if (vid && vid.requestPictureInPicture) {
-            await vid.requestPictureInPicture();
-            return;
-          }
-        }
-      } catch (e) {
-        // YouTube block akses cross-origin — guna fallback di bawah.
-      }
-      // Fallback: tetingkap kecil terapung dalam app + arahan PiP Android.
-      ytMinimised = true;
+        if (el && el.requestFullscreen) await el.requestFullscreen();
+        else if (wrap && wrap.requestFullscreen) await wrap.requestFullscreen();
+      } catch (e) {}
+      // Keluar dari mod audio-only / minimise supaya video nampak penuh
+      // sebelum fullscreen — fullscreen pada iframe 1x1px takkan jadi PiP.
+      ytMinimised = false;
       ytVideoVisible = true;
       applyYtVisibility();
-      statusTextEl.textContent = 'PiP sistem tak dapat dibuka dari iframe YouTube — video diminimise terapung. Untuk dengar di luar app, tekan Home: Chrome akan cuba PiP automatik bila Media Session aktif.';
+      statusTextEl.textContent = 'FULLSCREEN aktif — sekarang tekan Home / swipe up. Chrome patut tukar ke PiP terapung. Kalau bunyi berhenti, tarik notification dan tekan Play semula.';
     }
 
     // Jangan pause YouTube bila tab/app disembunyikan (minimise / lock screen).
@@ -1961,6 +1963,14 @@
       });
       navigator.mediaSession.setActionHandler('previoustrack', playPrev);
       navigator.mediaSession.setActionHandler('nexttrack', playNext);
+      // Auto-PiP: bila user tukar app, Chrome boleh panggil handler ni
+      // DENGAN user activation — masa ni saja fullscreen/PiP boleh dicuba.
+      try {
+        navigator.mediaSession.setActionHandler('enterpictureinpicture', () => {
+          const el = (ytPlayer && ytPlayer.getIframe) ? ytPlayer.getIframe() : document.getElementById('ytPlayerWrap');
+          if (el && el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        });
+      } catch (e) {}
     }
 
     function filterCategory(cat, btnEl) {
