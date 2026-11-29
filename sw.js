@@ -1,4 +1,4 @@
-const CACHE_NAME = 'myradio-cache-v8';
+const CACHE_NAME = 'myradio-cache-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -22,22 +22,20 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  // Never cache audio streams or live chunks
   if (
     e.request.url.includes('.mp3') ||
     e.request.url.includes('.aac') ||
     e.request.url.includes('.m3u8') ||
     e.request.url.includes('.ts') ||
     e.request.url.includes('stream') ||
-    e.request.url.includes('archive.org') ||
-    e.request.url.includes('zeno.fm') ||
     e.request.url.includes('revma.com') ||
-    e.request.url.includes('streamtheworld.com')
+    e.request.url.includes('streamtheworld.com') ||
+    e.request.url.includes('radiojar.com') ||
+    e.request.url.includes('mettaswara.com')
   ) {
     return;
   }
-  
-  // Network first for HTML, JS and JSON
+
   e.respondWith(
     fetch(e.request)
       .then((response) => {

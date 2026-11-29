@@ -2,1274 +2,1385 @@
 <html lang="ms">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>MYRADIO AIDILFITRI — Lagu Raya & Radio Malaysia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MYRADIO.FM | 80-90an Malaysia, Indo 2000 & Galau</title>
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#062316">
+  <meta name="theme-color" content="#0b0d10">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
   <script src="./stations.js"></script>
   <style>
     :root {
-      --raya-green-dark: #062316;
-      --raya-green-base: #0a3522;
-      --raya-green-surface: #10432c;
-      --raya-green-light: #22c55e;
-      --raya-green-glow: rgba(34, 197, 94, 0.28);
-      --raya-gold-1: #fde047;
-      --raya-gold-2: #eab308;
-      --raya-gold-3: #ca8a04;
-      --gold-gradient: linear-gradient(135deg, #fef08a 0%, #facc15 35%, #ca8a04 75%, #fde047 100%);
-      --emerald-gradient: linear-gradient(135deg, #10b981 0%, #059669 60%, #047857 100%);
-      --card-bg: rgba(14, 46, 31, 0.72);
-      --card-border: rgba(234, 179, 8, 0.2);
-      --card-border-hover: rgba(34, 197, 94, 0.5);
-      --text-main: #f0fdf4;
-      --text-muted: #86efac;
-      --text-sub: #bbf7d0;
+      --bg-canvas: #0b0d10;
+      --bg-surface: #12161c;
+      --bg-elevated: #181d25;
+      --bg-hover: #1e2530;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f3f5f7;
+      --text-secondary: #98a2b3;
+      --text-muted: #667085;
+      --accent: #ff5a1f;
+      --accent-soft: rgba(255, 90, 31, 0.14);
+      --live-green: #10b981;
+      --live-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
     }
 
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #0f3f29 0%, #072618 45%, #03120b 100%);
-      background-attachment: fixed;
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Suasana Malam Raya: Bintang & Cahaya Lembut */
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0; left: 0; right: 0; height: 320px;
-      background: radial-gradient(ellipse at 50% 10%, rgba(34, 197, 94, 0.12) 0%, rgba(234, 179, 8, 0.06) 50%, transparent 75%);
-      pointer-events: none;
-      z-index: 0;
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-canvas);
+      overflow-x: hidden;
+      line-height: 1.45;
     }
 
-    /* Header Raya */
-    header {
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(6, 35, 22, 0.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================
+       TOP NAVIGATION / HEADER
+       ========================================== */
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      border-bottom: 1px solid rgba(234, 179, 8, 0.22);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      background: rgba(11, 13, 16, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .brand-group {
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
     }
 
-    .raya-emblem {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #164e33, #0a2d1d);
-      border: 1.5px solid rgba(234, 179, 8, 0.45);
+    .brand {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      box-shadow: 0 4px 15px rgba(234, 179, 8, 0.2);
+      gap: 10px;
+      min-width: 0;
     }
 
-    .brand-title {
-      font-family: 'Cinzel', serif;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      background: var(--gold-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-transform: uppercase;
-      line-height: 1.15;
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
 
-    .brand-tagline {
-      font-size: 10.5px;
-      letter-spacing: 1px;
-      color: #86efac;
-      font-weight: 600;
-      text-transform: uppercase;
+    .brand-mark svg {
+      width: 20px;
+      height: 20px;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .raya-badge {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 30px;
-      background: rgba(234, 179, 8, 0.12);
-      border: 1px solid rgba(234, 179, 8, 0.4);
-      color: #fef08a;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-
-    .btn-header-action {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(234, 179, 8, 0.25);
-      color: #fef08a;
-      padding: 6px 10px;
-      border-radius: 12px;
-      font-size: 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.2s ease;
-    }
-
-    .btn-header-action:hover {
-      background: rgba(234, 179, 8, 0.2);
-      border-color: var(--raya-gold-2);
-    }
-
-    /* Sub-Header Banner */
-    .raya-sub-bar {
-      padding: 8px 20px 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      color: #86efac;
-      letter-spacing: 0.5px;
-    }
-
-    /* Jam Digital & Waktu Solat JAKIM Widget */
-    .solat-widget {
-      margin: 8px 18px 12px;
-      background: linear-gradient(145deg, rgba(16, 56, 36, 0.92), rgba(8, 32, 20, 0.95));
-      border: 1px solid rgba(234, 179, 8, 0.3);
-      border-radius: 18px;
-      padding: 14px 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.08);
-      position: relative;
-      z-index: 10;
-    }
-
-    .solat-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 12px;
-    }
-
-    .clock-time {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      font-family: 'Cinzel', monospace, serif;
-      background: var(--gold-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.1;
-    }
-
-    .clock-date {
-      font-size: 11px;
-      color: #dcfce7;
-      margin-top: 4px;
-      font-weight: 500;
-    }
-
-    .hijri-date {
-      font-size: 10.5px;
-      color: var(--raya-gold-1);
-      font-weight: 700;
-    }
-
-    .zone-select-box {
+    .brand-text {
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
+      min-width: 0;
     }
 
-    .zone-select {
-      background: rgba(6, 26, 16, 0.85);
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      color: #fef08a;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 8px;
-      border-radius: 8px;
-      outline: none;
-      cursor: pointer;
-      max-width: 145px;
-    }
-
-    .solat-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-    }
-
-    .solat-item {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(234, 179, 8, 0.15);
-      border-radius: 10px;
-      padding: 8px 4px;
-      text-align: center;
-      transition: all 0.3s ease;
-    }
-
-    .solat-item.current-solat {
-      background: rgba(234, 179, 8, 0.2);
-      border-color: var(--raya-gold-2);
-      box-shadow: 0 0 12px rgba(234, 179, 8, 0.3);
-      transform: translateY(-2px);
-    }
-
-    .solat-name {
-      font-size: 9.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #86efac;
-      margin-bottom: 3px;
-    }
-
-    .solat-item.current-solat .solat-name {
-      color: #fef08a;
-    }
-
-    .solat-time {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #f0fdf4;
-      font-family: monospace;
-    }
-
-    .next-solat-bar {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(234, 179, 8, 0.2);
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 11px;
+      gap: 6px;
     }
 
-    .next-solat-label {
-      color: #fde047;
+    .brand-name span {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 600;
     }
 
-    .solat-countdown-badge {
-      background: rgba(234, 179, 8, 0.16);
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      padding: 2px 8px;
-      border-radius: 12px;
-      font-weight: 700;
-      color: #fef08a;
+    .brand-sub {
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-family: monospace;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Mode Switcher Tabs */
-    .view-switcher {
+    .topbar-actions {
       display: flex;
-      margin: 6px 18px 12px;
-      background: rgba(10, 36, 24, 0.85);
-      border: 1px solid rgba(234, 179, 8, 0.3);
-      border-radius: 16px;
-      padding: 4px;
-      gap: 6px;
-      z-index: 10;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .view-tab {
-      flex: 1;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: transparent;
-      border: none;
-      color: #86efac;
+    .clock-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .clock-pill strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
       font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      display: flex;
+      font-weight: 600;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: all 0.25s ease;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .view-tab.active {
-      background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(234, 179, 8, 0.25));
-      color: #fef08a;
-      border: 1px solid rgba(234, 179, 8, 0.5);
-      box-shadow: 0 4px 15px rgba(234, 179, 8, 0.2);
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
     }
 
-    .view-tab-count {
-      font-size: 10px;
-      padding: 2px 7px;
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.4);
-      color: #fde047;
-      border: 1px solid rgba(234, 179, 8, 0.3);
+    .icon-btn.has-timer {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
     }
 
-    /* Raya Folder Showcase Banner */
-    .raya-folder-banner {
-      margin: 4px 18px 14px;
-      background: linear-gradient(135deg, rgba(20, 70, 44, 0.9) 0%, rgba(10, 42, 27, 0.95) 60%, rgba(6, 26, 17, 0.98) 100%);
-      border: 1.5px solid rgba(34, 197, 94, 0.4);
-      border-radius: 20px;
-      padding: 16px 18px;
-      box-shadow: 0 8px 30px rgba(0, 30, 10, 0.35);
+    /* ==========================================
+       MAIN SHELL
+       ========================================== */
+    .shell {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    /* ==========================================
+       TUNER DECK (NOW PLAYING CONSOLE)
+       ========================================== */
+    .tuner-deck {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
       position: relative;
       overflow: hidden;
-      z-index: 10;
     }
 
-    .raya-folder-banner::before {
-      content: '🌙';
+    .tuner-progress {
       position: absolute;
-      right: 15px;
-      bottom: -10px;
-      font-size: 76px;
-      opacity: 0.08;
-      pointer-events: none;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
 
-    .raya-banner-header {
+    .tuner-progress.loading {
+      opacity: 1;
+      animation: scanline 1.2s ease-in-out infinite;
+    }
+
+    @keyframes scanline {
+      0% { transform: translateX(-100%) scaleX(0.4); }
+      50% { transform: translateX(20%) scaleX(0.6); }
+      100% { transform: translateX(100%) scaleX(0.4); }
+    }
+
+    .tuner-top {
       display: flex;
-      justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 12px;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .raya-banner-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: #bbf7d0;
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .raya-banner-desc {
-      font-size: 12px;
-      color: #86efac;
-      margin-top: 3px;
-      line-height: 1.4;
-    }
-
-    .raya-action-group {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-autoplay-raya {
+    .tuner-meta {
+      min-width: 0;
       flex: 1;
-      min-width: 140px;
-      padding: 11px 16px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #22c55e 0%, #16a34a 60%, #15803d 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      cursor: pointer;
+    }
+
+    .signal-row {
       display: flex;
       align-items: center;
-      justify-content: center;
+      flex-wrap: wrap;
       gap: 8px;
-      box-shadow: 0 4px 18px rgba(34, 197, 94, 0.4);
-      transition: all 0.2s ease;
+      margin-bottom: 6px;
     }
 
-    .btn-autoplay-raya:hover {
-      box-shadow: 0 6px 22px rgba(34, 197, 94, 0.6);
-      transform: translateY(-1px);
-    }
-
-    .btn-shuffle-raya {
-      padding: 11px 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #dcfce7;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
-    }
-
-    .btn-shuffle-raya:hover {
-      background: rgba(34, 197, 94, 0.2);
-      border-color: #4ade80;
-    }
-
-    .autoplay-badge {
+    .signal-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
-      border-radius: 12px;
-      background: rgba(34, 197, 94, 0.2);
-      border: 1px solid rgba(34, 197, 94, 0.5);
-      color: #bbf7d0;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 700;
-      margin-left: 6px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      text-transform: uppercase;
     }
 
-    /* Search Box */
+    .signal-badge.live {
+      background: var(--live-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--live-green);
+    }
+
+    .signal-badge.error {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: var(--danger);
+    }
+
+    .signal-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .signal-badge.live .signal-dot {
+      animation: pulse-dot 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .tuner-freq {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tuner-title {
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tuner-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Spectrum Analyzer Bars */
+    .spectrum {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 36px;
+      padding: 4px 8px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .spec-bar {
+      width: 3px;
+      height: 20%;
+      border-radius: 1px;
+      background: var(--text-muted);
+      transition: height 0.12s ease, background-color 0.2s ease;
+    }
+
+    .spectrum.active .spec-bar {
+      background: var(--accent);
+    }
+
+    .tuner-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .transport {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-transport {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-transport:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-play {
+      width: 52px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-play:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-play:active {
+      transform: scale(0.97);
+    }
+
+    .volume-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      max-width: 240px;
+      min-width: 150px;
+    }
+
+    .volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--text-primary);
+      border: 1px solid var(--bg-canvas);
+      cursor: pointer;
+    }
+
+    .volume-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      width: 34px;
+      text-align: right;
+    }
+
+    /* ==========================================
+       FILTER BAR & SEARCH
+       ========================================== */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .category-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .category-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-chip {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-chip:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .tab-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+    }
+
+    .tab-chip.active .tab-count {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .search-box {
-      padding: 6px 18px 10px;
       position: relative;
-      z-index: 10;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
     }
 
     .search-input {
       width: 100%;
-      padding: 13px 18px 13px 44px;
-      border-radius: 14px;
-      border: 1px solid rgba(234, 179, 8, 0.25);
-      background: rgba(10, 36, 24, 0.85);
-      backdrop-filter: blur(12px);
-      color: #f0fdf4;
-      font-size: 13.5px;
-      font-weight: 500;
-      outline: none;
-      transition: all 0.25s ease;
-    }
-
-    .search-icon-pos {
-      position: absolute;
-      left: 32px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 15px;
-      opacity: 0.6;
-      pointer-events: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--raya-gold-2);
-      box-shadow: 0 0 16px rgba(234, 179, 8, 0.25);
-      background: rgba(14, 48, 32, 0.95);
+      height: 44px;
+      padding: 0 40px 0 38px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 14px;
+      transition: border-color 0.15s ease;
     }
 
     .search-input::placeholder {
-      color: #6ee7b7;
-      opacity: 0.7;
-      font-size: 12.5px;
+      color: var(--text-muted);
     }
 
-    /* Category Chips */
-    .category-chips {
-      display: flex;
-      gap: 8px;
-      padding: 2px 18px 14px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      z-index: 10;
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
-    .category-chips::-webkit-scrollbar {
+    .search-clear {
+      position: absolute;
+      right: 4px;
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
       display: none;
+      place-items: center;
+      font-size: 16px;
     }
 
-    .chip {
-      padding: 7px 15px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      background: rgba(12, 44, 29, 0.8);
-      color: #a7f3d0;
-      border: 1px solid rgba(234, 179, 8, 0.15);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.25s ease;
+    .search-clear.visible {
+      display: grid;
     }
 
-    .chip:hover {
-      border-color: var(--raya-gold-2);
-      color: #fef08a;
-    }
-
-    .chip.active {
-      background: linear-gradient(135deg, rgba(34, 197, 94, 0.3), rgba(234, 179, 8, 0.3));
-      color: #fef08a;
-      border-color: var(--raya-gold-2);
-      box-shadow: 0 3px 12px rgba(234, 179, 8, 0.2);
-    }
-
-    /* Custom Add Station Banner */
-    .add-station-banner {
-      background: rgba(14, 46, 31, 0.6);
-      border: 1px dashed rgba(234, 179, 8, 0.35);
-      border-radius: 14px;
-      padding: 11px;
-      text-align: center;
-      margin: 0 18px 12px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
-      color: #fef08a;
-      transition: all 0.2s;
-      z-index: 10;
-    }
-
-    .add-station-banner:hover {
-      background: rgba(234, 179, 8, 0.15);
-      border-color: var(--raya-gold-2);
-    }
-
-    /* Station & Song Cards Grid */
-    .station-list {
-      flex: 1;
-      padding: 4px 18px 145px;
+    /* ==========================================
+       STATION GRID (3 RESPONSIVE STATES)
+       ========================================== */
+    .station-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-      z-index: 10;
-    }
-
-    @media (min-width: 640px) {
-      .station-list {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .station-list {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-      }
+      gap: 10px;
     }
 
     .station-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 13px 15px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(12px);
-    }
-
-    .station-card:hover {
-      border-color: var(--card-border-hover);
-      background: rgba(18, 58, 39, 0.85);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .station-card:active {
-      transform: scale(0.985);
-    }
-
-    .station-card.playing {
-      background: linear-gradient(135deg, rgba(20, 68, 44, 0.92) 0%, rgba(10, 38, 25, 0.95) 100%);
-      border-color: var(--raya-gold-2);
-      box-shadow: 0 6px 22px rgba(234, 179, 8, 0.25);
-    }
-
-    .station-card.playing::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; width: 3.5px; height: 100%;
-      background: var(--gold-gradient);
-    }
-
-    .station-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 21px;
-      background: linear-gradient(145deg, #164830, #0a291b);
-      border: 1px solid rgba(234, 179, 8, 0.2);
-      flex-shrink: 0;
-      position: relative;
-      transition: all 0.25s ease;
-    }
-
-    .station-card.playing .station-icon {
-      border-color: var(--raya-gold-2);
-      background: linear-gradient(145deg, #225e3f, #123d29);
-      box-shadow: 0 0 14px rgba(234, 179, 8, 0.35);
-    }
-
-    .station-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .station-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: #f0fdf4;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      letter-spacing: 0.2px;
-    }
-
-    .station-card.playing .station-name {
-      color: #fef08a;
-    }
-
-    .station-genre {
-      font-size: 11.5px;
-      color: #86efac;
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .badge-status {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #86efac;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      white-space: nowrap;
-    }
-
-    .station-card.playing .badge-status {
-      background: var(--gold-gradient);
-      color: #062316;
-      border: none;
-      font-weight: 800;
-      box-shadow: 0 2px 8px rgba(234, 179, 8, 0.35);
-    }
-
-    /* Equalizer Bars */
-    .eq-container {
-      display: none;
-      align-items: flex-end;
-      gap: 2px;
-      height: 14px;
-      margin-right: 6px;
-    }
-
-    .station-card.playing .eq-container {
-      display: inline-flex;
-    }
-
-    .eq-bar {
-      width: 2.5px;
-      background: var(--raya-gold-1);
-      border-radius: 1px;
-      animation: eqBounce 1s infinite ease-in-out alternate;
-    }
-
-    .eq-bar:nth-child(1) { height: 4px; animation-duration: 0.55s; }
-    .eq-bar:nth-child(2) { height: 12px; animation-duration: 0.75s; }
-    .eq-bar:nth-child(3) { height: 7px; animation-duration: 0.5s; }
-    .eq-bar:nth-child(4) { height: 14px; animation-duration: 0.7s; }
-
-    @keyframes eqBounce {
-      0% { height: 3px; }
-      100% { height: 14px; }
-    }
-
-    /* Bottom Player Dock */
-    .player-dock {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(6, 28, 18, 0.94);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-top: 1.5px solid rgba(234, 179, 8, 0.3);
-      padding: 10px 20px max(14px, env(safe-area-inset-bottom));
-      z-index: 50;
-      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.75);
-    }
-
-    .player-progress-bar {
-      height: 2.5px;
-      background: rgba(255, 255, 255, 0.08);
-      margin-bottom: 10px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .player-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--gold-gradient);
-      transition: width 0.3s;
-    }
-
-    .player-progress-fill.active {
-      width: 100%;
-      animation: indeterminateGold 1.8s infinite linear;
-      background: linear-gradient(90deg, #ca8a04, #facc15, #fef08a, #ca8a04);
-    }
-
-    @keyframes indeterminateGold {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
-    }
-
-    .player-inner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      min-height: 72px;
+      text-align: left;
+      width: 100%;
     }
 
-    .player-track {
-      flex: 1;
+    .station-card:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .station-card.active {
+      background: var(--bg-elevated);
+      border-color: var(--accent);
+    }
+
+    .station-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       min-width: 0;
+      flex: 1;
     }
 
-    .player-track-name {
-      font-size: 14.5px;
+    .station-freq-box {
+      width: 58px;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+    }
+
+    .station-card.active .station-freq-box {
+      border-color: rgba(255, 90, 31, 0.45);
+      background: var(--accent-soft);
+    }
+
+    .freq-main {
+      font-size: 12px;
       font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #f0fdf4;
-      letter-spacing: 0.2px;
+      color: var(--text-primary);
+      line-height: 1.1;
     }
 
-    .player-track-sub {
-      font-size: 11px;
-      color: #fde047;
+    .freq-unit {
+      font-size: 9px;
+      color: var(--text-muted);
+      text-transform: uppercase;
       margin-top: 2px;
+    }
+
+    .station-card.active .freq-main {
+      color: var(--accent);
+    }
+
+    .station-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .station-name-row {
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      background: #22c55e;
-      border-radius: 50%;
-      display: inline-block;
-      box-shadow: 0 0 10px #22c55e;
-      animation: blink 1s infinite alternate;
+    .station-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    @keyframes blink {
-      0% { opacity: 0.4; }
-      100% { opacity: 1; }
+    .station-genre {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
     }
 
-    .controls {
+    .station-tags {
       display: flex;
       align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .tag-pill {
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .station-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .fav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .fav-btn:hover {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    .fav-btn.is-fav {
+      color: #f59e0b;
+    }
+
+    .state-empty {
+      grid-column: 1 / -1;
+      padding: 48px 16px;
+      text-align: center;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* ==========================================
+       TELEMETRY FOOTER (CLOCK & WAKTU SOLAT)
+       ========================================== */
+    .telemetry-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .telemetry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
 
-    .btn-control {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(234, 179, 8, 0.2);
-      color: #f0fdf4;
-      cursor: pointer;
+    .telemetry-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
       display: flex;
       align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      font-size: 15px;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      gap: 8px;
     }
 
-    .btn-control:hover {
-      border-color: var(--raya-gold-2);
-      color: #fef08a;
+    .telemetry-title strong {
+      color: var(--text-primary);
     }
 
-    .btn-control:active {
-      transform: scale(0.92);
+    .zone-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-primary);
+      cursor: pointer;
     }
 
-    .btn-play {
-      width: 48px;
-      height: 48px;
-      font-size: 20px;
-      background: var(--gold-gradient);
-      color: #062316;
-      border: none;
-      box-shadow: 0 4px 18px rgba(234, 179, 8, 0.45);
-      transition: all 0.25s;
+    .solat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
-    .btn-play:hover {
-      box-shadow: 0 6px 24px rgba(234, 179, 8, 0.65);
-      transform: scale(1.05);
+    .solat-slot {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    /* Modal Styling */
-    .modal-overlay {
+    .solat-slot.current-solat {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .solat-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .solat-slot.current-solat .solat-label {
+      color: var(--accent);
+    }
+
+    .solat-time {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================
+       MODALS
+       ========================================== */
+    .modal-backdrop {
       position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
       display: none;
-      justify-content: center;
       align-items: center;
-      z-index: 100;
-      padding: 18px;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
     }
 
     .modal-card {
-      background: #0a2d1d;
-      border: 1.5px solid rgba(234, 179, 8, 0.4);
-      border-radius: 20px;
       width: 100%;
-      max-width: 380px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
-    }
-
-    .modal-card h3 {
-      font-family: 'Cinzel', serif;
-      letter-spacing: 1px;
-      color: #fef08a;
-      font-size: 16px;
-      margin-bottom: 14px;
-      text-transform: uppercase;
-    }
-
-    .modal-input {
-      width: 100%;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(234, 179, 8, 0.25);
-      background: #061a10;
-      color: white;
-      font-size: 13px;
-      outline: none;
-    }
-
-    .modal-input:focus {
-      border-color: var(--raya-gold-2);
-    }
-
-    .modal-buttons {
+      max-width: 420px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
       display: flex;
-      gap: 10px;
-      justify-content: flex-end;
-      margin-top: 14px;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .btn-action {
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 12.5px;
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 16px;
       font-weight: 700;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .btn-primary {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
       border: none;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.1);
-      color: #dcfce7;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .btn-primary {
-      background: var(--gold-gradient);
-      color: #062316;
-      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.35);
+    /* ==========================================
+       RESPONSIVE BREAKPOINTS (TABLET & DESKTOP)
+       ========================================== */
+    @media (min-width: 640px) {
+      .shell {
+        padding: 20px 24px;
+        gap: 20px;
+      }
+
+      .clock-pill {
+        display: inline-flex;
+      }
+
+      .tuner-deck {
+        padding: 20px 24px;
+      }
+
+      .controls-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .search-row {
+        min-width: 280px;
+      }
+
+      .station-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .solat-strip {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .station-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header Edisi Raya -->
-  <header>
-    <div class="brand-group">
-      <div class="raya-emblem">🌙</div>
-      <div>
-        <div class="brand-title">MYRADIO AIDILFITRI</div>
-        <div class="brand-tagline">Koleksi Lagu Raya & Radio Malaysia</div>
+  <audio id="audioPlayer" preload="none" crossorigin="anonymous"></audio>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="2" fill="#ff5a1f" stroke="#ff5a1f"/>
+            <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">MYRADIO <span>FM // HD</span></div>
+          <div class="brand-sub" id="headerStats">80-90an Malaysia · Indo 2000 · Galau</div>
+        </div>
       </div>
-    </div>
-    <div class="header-actions">
-      <div class="raya-badge">
-        <span>✨ SYAWAL EDISI</span>
+
+      <div class="topbar-actions">
+        <div class="clock-pill" aria-label="Masa semasa Malaysia">
+          <span id="liveCalendar">-- --- ----</span>
+          <strong id="liveClock">00:00:00</strong>
+        </div>
+        <button type="button" class="icon-btn" id="btnTimer" onclick="openTimerModal()" aria-label="Pemasa Tidur">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+          <span id="timerBadgeText">Tidur</span>
+        </button>
+        <button type="button" class="icon-btn" onclick="openAddModal()" aria-label="Tambah Stesen">
+          <span>+ Stesen</span>
+        </button>
       </div>
-      <button class="btn-header-action" onclick="openTimerModal()" id="btnSleepTimer" title="Sleep Timer">
-        ⏱️ <span id="timerBadgeText"></span>
-      </button>
     </div>
   </header>
 
-  <div class="raya-sub-bar">
-    <span>🌾 SUASANA HARI RAYA AIDILFITRI</span>
-    <span id="headerTotalStats">58 LAGU RAYA • 115 STESEN RADIO</span>
-  </div>
+  <main class="shell">
+    <!-- TUNER DECK -->
+    <section class="tuner-deck" aria-label="Pemain Radio Aktif">
+      <div class="tuner-progress" id="playerProgress"></div>
 
-  <!-- Waktu Jam & Waktu Solat Malaysia Widget -->
-  <div class="solat-widget">
-    <div class="solat-header">
-      <div>
-        <div class="clock-time" id="liveClock">--:--:--</div>
-        <div class="clock-date" id="liveCalendar">Memuat tarikh...</div>
-        <div class="hijri-date" id="hijriCalendar">1 Syawal 1448H • Hari Raya Aidilfitri</div>
+      <div class="tuner-top">
+        <div class="tuner-meta">
+          <div class="signal-row">
+            <span class="signal-badge" id="signalBadge">
+              <span class="signal-dot"></span>
+              <span id="signalText">STANDBY</span>
+            </span>
+            <span class="tuner-freq" id="currentFreq">TUNER READY</span>
+          </div>
+          <h1 class="tuner-title" id="currentTitle">Pilih Stesen Radio</h1>
+          <p class="tuner-sub" id="statusText">80-90an Malaysia, Indo 2000 & Galau sedia distrim</p>
+        </div>
+
+        <div class="spectrum" id="spectrumBars" aria-hidden="true">
+          <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+          <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+          <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+        </div>
       </div>
-      <div class="zone-select-box">
-        <span style="font-size: 9.5px; color: #86efac; text-transform: uppercase; letter-spacing: 0.5px;">Zon Solat JAKIM</span>
-        <select id="solatZoneSelect" class="zone-select" onchange="changeSolatZone(this.value)">
-          <option value="WLY01">KL & Putrajaya</option>
-          <option value="SGR01">Gombak, Petaling, Sepang</option>
-          <option value="JHR02">Johor Bahru & Kulai</option>
-          <option value="PNG01">Seluruh Pulau Pinang</option>
-          <option value="PRK02">Ipoh, Kuala Kangsar</option>
-          <option value="KDH01">Kota Setar, Alor Setar</option>
-          <option value="MLK01">Seluruh Melaka</option>
-          <option value="NSN01">Seremban, Port Dickson</option>
-          <option value="PHG02">Kuantan, Pekan</option>
-          <option value="TRG01">K.Terengganu, Marang</option>
-          <option value="KTN01">Kota Bharu, Pasir Mas</option>
-          <option value="PLS01">Seluruh Perlis</option>
-          <option value="SBH01">Kota Kinabalu, Penampang</option>
-          <option value="SWK08">Kuching, Bau, Lundu</option>
-          <option value="WLY02">Labuan</option>
+
+      <div class="tuner-controls-row">
+        <div class="transport">
+          <button type="button" class="btn-transport" onclick="playPrev()" aria-label="Stesen Sebelumnya" title="Sebelumnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+          </button>
+          <button type="button" class="btn-play" id="btnPlayPause" onclick="togglePlay()" aria-label="Main atau Jeda">
+            <svg id="iconPlay" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="iconPause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <button type="button" class="btn-transport" onclick="playNext()" aria-label="Stesen Seterusnya" title="Seterusnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+        </div>
+
+        <div class="volume-group">
+          <button type="button" class="btn-transport" id="btnMute" onclick="toggleMute()" aria-label="Bisu / Nyahbisu" style="width:38px;height:38px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+          <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="85" aria-label="Kawalan Kelantangan">
+          <span class="volume-val" id="volumeVal">85%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER & SEARCH -->
+    <section class="controls-bar" aria-label="Penapis Stesen">
+      <div class="category-tabs" id="categoryTabs" role="tablist">
+        <button type="button" class="tab-chip active" data-cat="semua" onclick="filterCategory('semua', this)">
+          Semua <span class="tab-count" id="countSemua">0</span>
+        </button>
+        <button type="button" class="tab-chip" data-cat="my8090" onclick="filterCategory('my8090', this)">
+          80-90an Malaysia <span class="tab-count" id="countMy8090">0</span>
+        </button>
+        <button type="button" class="tab-chip" data-cat="indo2000" onclick="filterCategory('indo2000', this)">
+          Indo 2000 <span class="tab-count" id="countIndo2000">0</span>
+        </button>
+        <button type="button" class="tab-chip" data-cat="galau" onclick="filterCategory('galau', this)">
+          Galau <span class="tab-count" id="countGalau">0</span>
+        </button>
+        <button type="button" class="tab-chip" data-cat="fav" onclick="filterCategory('fav', this)">
+          Kegemaran <span class="tab-count" id="countFav">0</span>
+        </button>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input type="text" class="search-input" id="searchInput" placeholder="Cari stesen, frekuensi, atau genre..." autocomplete="off">
+          <button type="button" class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="Kosongkan carian">&times;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATION GRID -->
+    <section class="station-grid" id="stationList" aria-label="Senarai Stesen Radio"></section>
+
+    <!-- WAKTU SOLAT & TELEMETRY -->
+    <section class="telemetry-panel" aria-label="Jadual Waktu Solat">
+      <div class="telemetry-head">
+        <div class="telemetry-title">
+          <strong id="nextSolatTitle">Waktu Solat Seterusnya: Memuatkan...</strong>
+          <span id="solatCountdown"></span>
+        </div>
+        <select class="zone-select" id="solatZoneSelect" onchange="changeSolatZone(this.value)" aria-label="Pilih Zon Waktu Solat">
+          <option value="WLY01">WLY01 · Kuala Lumpur / Putrajaya</option>
+          <option value="SGR01">SGR01 · Selangor (Gombak/PJ/Shah Alam)</option>
+          <option value="JHR02">JHR02 · Johor Bahru / Kulai</option>
+          <option value="PNG01">PNG01 · Pulau Pinang</option>
+          <option value="PRK02">PRK02 · Perak (Ipoh / Kinta)</option>
+          <option value="KDH01">KDH01 · Kedah (Alor Setar)</option>
+          <option value="KTN01">KTN01 · Kelantan (Kota Bharu)</option>
+          <option value="TRG01">TRG01 · Terengganu (Kuala Terengganu)</option>
+          <option value="PHG02">PHG02 · Pahang (Kuantan)</option>
+          <option value="MLK01">MLK01 · Melaka</option>
+          <option value="NGS02">NGS02 · Negeri Sembilan (Seremban)</option>
+          <option value="SBH07">SBH07 · Sabah (Kota Kinabalu)</option>
+          <option value="SWK08">SWK08 · Sarawak (Kuching)</option>
         </select>
       </div>
-    </div>
-
-    <div class="solat-grid">
-      <div class="solat-item" id="slot_subuh">
-        <div class="solat-name">Subuh</div>
-        <div class="solat-time" id="time_subuh">--:--</div>
+      <div class="solat-strip">
+        <div class="solat-slot" id="slot_subuh"><span class="solat-label">Subuh</span><span class="solat-time" id="time_subuh">--:--</span></div>
+        <div class="solat-slot" id="slot_syuruk"><span class="solat-label">Syuruk</span><span class="solat-time" id="time_syuruk">--:--</span></div>
+        <div class="solat-slot" id="slot_zohor"><span class="solat-label">Zohor</span><span class="solat-time" id="time_zohor">--:--</span></div>
+        <div class="solat-slot" id="slot_asar"><span class="solat-label">Asar</span><span class="solat-time" id="time_asar">--:--</span></div>
+        <div class="solat-slot" id="slot_maghrib"><span class="solat-label">Maghrib</span><span class="solat-time" id="time_maghrib">--:--</span></div>
+        <div class="solat-slot" id="slot_isyak"><span class="solat-label">Isyak</span><span class="solat-time" id="time_isyak">--:--</span></div>
       </div>
-      <div class="solat-item" id="slot_syuruk">
-        <div class="solat-name">Syuruk</div>
-        <div class="solat-time" id="time_syuruk">--:--</div>
-      </div>
-      <div class="solat-item" id="slot_zohor">
-        <div class="solat-name">Zohor</div>
-        <div class="solat-time" id="time_zohor">--:--</div>
-      </div>
-      <div class="solat-item" id="slot_asar">
-        <div class="solat-name">Asar</div>
-        <div class="solat-time" id="time_asar">--:--</div>
-      </div>
-      <div class="solat-item" id="slot_maghrib">
-        <div class="solat-name">Maghrib</div>
-        <div class="solat-time" id="time_maghrib">--:--</div>
-      </div>
-      <div class="solat-item" id="slot_isyak">
-        <div class="solat-name">Isyak</div>
-        <div class="solat-time" id="time_isyak">--:--</div>
-      </div>
-    </div>
-
-    <div class="next-solat-bar">
-      <div class="next-solat-label" id="nextSolatTitle">⏳ Menghitung waktu seterusnya...</div>
-      <div class="solat-countdown-badge" id="solatCountdown">--j --m</div>
-    </div>
-  </div>
-
-  <!-- Tab Pilihan: Folder Khas Lagu Raya vs Stesen Radio Live -->
-  <div class="view-switcher">
-    <button class="view-tab active" id="tabRaya" onclick="switchMainView('raya')">
-      🌙 Folder Lagu Raya <span class="view-tab-count" id="rayaCountBadge">58</span>
-    </button>
-    <button class="view-tab" id="tabRadio" onclick="switchMainView('radio')">
-      📻 Stesen Radio Live <span class="view-tab-count" id="radioCountBadge">115</span>
-    </button>
-  </div>
-
-  <!-- Banner Folder Khas Lagu Raya dengan Autoplay Berterusan -->
-  <div class="raya-folder-banner" id="rayaShowcaseBanner">
-    <div class="raya-banner-header">
-      <div>
-        <div class="raya-banner-title">
-          <span>🎉 58 Khazanah Lagu Raya Sepanjang Zaman</span>
-          <span class="autoplay-badge" id="autoplayStatusBadge">▶ Autoplay Sedia</span>
-        </div>
-        <div class="raya-banner-desc">Koleksi lagu raya klasik & malar segar. Apabila satu lagu tamat, automatik memainkan lagu seterusnya tanpa henti!</div>
-      </div>
-    </div>
-    <div class="raya-action-group">
-      <button class="btn-autoplay-raya" onclick="startRayaAutoplay(false)">
-        ▶ Mainkan Semua Lagu Raya
-      </button>
-      <button class="btn-shuffle-raya" onclick="startRayaAutoplay(true)">
-        🔀 Shuffle & Main
-      </button>
-    </div>
-  </div>
-
-  <!-- Carian -->
-  <div class="search-box">
-    <span class="search-icon-pos">🔍</span>
-    <input type="text" id="searchInput" class="search-input" placeholder="Cari tajuk lagu raya, artis, atau stesen radio...">
-  </div>
-
-  <!-- Kategori Radio Chips (Ditunjukkan hanya bila di Tab Radio) -->
-  <div class="category-chips" id="radioCategoryChips" style="display:none;">
-    <button class="chip active" onclick="filterCategory('semua')">✦ Semua Stesen</button>
-    <button class="chip" onclick="filterCategory('popular')">🔥 Paling Hangat</button>
-    <button class="chip" onclick="filterCategory('dugem')">⚡ DJ Dugem & EDM</button>
-    <button class="chip" onclick="filterCategory('rtm')">🏛️ Radio Negeri RTM</button>
-    <button class="chip" onclick="filterCategory('berita')">📰 Berita & Analisis</button>
-    <button class="chip" onclick="filterCategory('islamik')">🕌 Santapan Rohani</button>
-    <button class="chip" onclick="filterCategory('muzik')">🎶 Muzik & Hits</button>
-    <button class="chip" onclick="filterCategory('komuniti')">🎙️ Komuniti</button>
-  </div>
-
-  <div class="add-station-banner" id="addStationBanner" onclick="openAddModal()" style="display:none;">
-    + Tambah Stesen Persendirian (Custom Stream URL)
-  </div>
-
-  <!-- Senarai Kad (Lagu Raya / Stesen Radio) -->
-  <main class="station-list" id="stationList">
-    <!-- Diisi oleh Javascript -->
+    </section>
   </main>
 
-  <!-- Player Bawah -->
-  <div class="player-dock">
-    <div class="player-progress-bar">
-      <div class="player-progress-fill" id="playerProgress"></div>
-    </div>
-    <div class="player-inner">
-      <div class="player-track">
-        <div class="player-track-name" id="currentTitle">Pilih Lagu Raya atau Stesen</div>
-        <div class="player-track-sub" id="currentSubtitle">
-          <span class="live-dot" style="display:none;" id="liveIndicator"></span>
-          <span id="statusText">Sentuh mana-mana lagu untuk memulakan siaran</span>
-        </div>
-      </div>
-      <div class="controls">
-        <button class="btn-control" onclick="playPrev()" title="Sebelumnya">⏮</button>
-        <button class="btn-control btn-play" id="btnPlayPause" onclick="togglePlay()">▶</button>
-        <button class="btn-control" onclick="playNext()" title="Seterusnya">⏭</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Tambah Stesen -->
-  <div class="modal-overlay" id="addModal">
+  <!-- ADD STATION MODAL -->
+  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
     <div class="modal-card">
-      <h3>Tambah Stesen Baharu</h3>
-      <input type="text" id="newStationName" class="modal-input" placeholder="Nama Stesen (cth: Suria FM)">
-      <input type="text" id="newStationCategory" class="modal-input" placeholder="Kategori (popular / dugem / muzik / islamik)">
-      <input type="text" id="newStationUrl" class="modal-input" placeholder="URL Stream (mp3 / aac / m3u8)">
-      <div class="modal-buttons">
-        <button class="btn-action btn-secondary" onclick="closeAddModal()">Batal</button>
-        <button class="btn-action btn-primary" onclick="saveNewStation()">Simpan Stesen</button>
+      <div class="modal-header">
+        <h2 class="modal-title" id="addModalTitle">Tambah Stesen Radio</h2>
+        <button type="button" class="btn-transport" onclick="closeAddModal()" aria-label="Tutup" style="width:36px;height:36px;">&times;</button>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="newStationName">Nama Stesen</label>
+        <input type="text" class="form-control" id="newStationName" placeholder="Contoh: Era Klasik FM">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="newStationCategory">Kategori</label>
+        <select class="form-control" id="newStationCategory">
+          <option value="my8090">80-90an Malaysia</option>
+          <option value="indo2000">Indo 2000</option>
+          <option value="galau">Galau</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="newStationUrl">URL Stream Audio (HTTPS / MP3 / AAC / M3U8)</label>
+        <input type="url" class="form-control" id="newStationUrl" placeholder="https://...">
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">
+        <button type="button" class="btn-secondary" onclick="closeAddModal()">Batal</button>
+        <button type="button" class="btn-primary" onclick="saveNewStation()">Simpan &amp; Mainkan</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Sleep Timer -->
-  <div class="modal-overlay" id="timerModal">
-    <div class="modal-card" style="text-align: center;">
-      <h3>⏱️ Pemasa Tidur (Sleep Timer)</h3>
-      <p style="font-size: 12.5px; color: #86efac; margin-bottom: 16px;">Hentikan siaran radio / lagu raya secara automatik selepas tempoh:</p>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-        <button class="chip" style="text-align:center;" onclick="setSleepTimer(15)">15 Minit</button>
-        <button class="chip" style="text-align:center;" onclick="setSleepTimer(30)">30 Minit</button>
-        <button class="chip" style="text-align:center;" onclick="setSleepTimer(45)">45 Minit</button>
-        <button class="chip" style="text-align:center;" onclick="setSleepTimer(60)">60 Minit</button>
+  <!-- SLEEP TIMER MODAL -->
+  <div class="modal-backdrop" id="timerModal" role="dialog" aria-modal="true" aria-labelledby="timerModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="timerModalTitle">Pemasa Tidur (Sleep Timer)</h2>
+        <button type="button" class="btn-transport" onclick="closeTimerModal()" aria-label="Tutup" style="width:36px;height:36px;">&times;</button>
       </div>
-      <button class="btn-action btn-secondary" style="width: 100%; margin-top: 14px;" onclick="cancelSleepTimer()">Batal / Matikan Pemasa</button>
+      <div class="timer-grid">
+        <button type="button" class="btn-secondary" onclick="setSleepTimer(15)">15 Minit</button>
+        <button type="button" class="btn-secondary" onclick="setSleepTimer(30)">30 Minit</button>
+        <button type="button" class="btn-secondary" onclick="setSleepTimer(45)">45 Minit</button>
+        <button type="button" class="btn-secondary" onclick="setSleepTimer(60)">60 Minit</button>
+      </div>
+      <button type="button" class="btn-primary" onclick="cancelSleepTimer()" style="background:var(--bg-elevated);border:1px solid var(--border-strong);">Matikan Pemasa</button>
     </div>
   </div>
-
-  <audio id="audioPlayer" preload="none"></audio>
 
   <script>
-    // ==========================================
-    // DATA DARI STATIONS.JS
-    // ==========================================
+    const CATEGORY_LABELS = {
+      my8090: '80-90an MY',
+      indo2000: 'Indo 2000',
+      galau: 'Galau'
+    };
+
     const customUserStations = JSON.parse(localStorage.getItem('myradio_user_added')) || [];
     const baseRadioStations = (typeof RADIO_STATIONS !== 'undefined') ? RADIO_STATIONS : [];
-    const baseRayaSongs = (typeof RAYA_SONGS !== 'undefined') ? RAYA_SONGS : [];
+    let favoriteIds = JSON.parse(localStorage.getItem('myradio_favorites')) || [];
 
-    // State Pengurusan Folder & Main
-    let currentMainView = 'raya'; // 'raya' sebagai lalai untuk Tema Raya
     let currentFilter = 'semua';
     let currentStationList = [];
     let activeTrack = null;
     let isPlaying = false;
-    let isRayaAutoplay = true;
     let hls = null;
+    let spectrumTimer = null;
 
-    let sleepTimerTimeout = null;
     let sleepTimerSeconds = 0;
     let sleepTimerInterval = null;
 
     const audio = document.getElementById('audioPlayer');
-    const stationList = document.getElementById('stationList');
-    const currentTitle = document.getElementById('currentTitle');
-    const statusText = document.getElementById('statusText');
-    const btnPlay = document.getElementById('btnPlayPause');
-    const liveIndicator = document.getElementById('liveIndicator');
-    const playerProgress = document.getElementById('playerProgress');
-    const searchInput = document.getElementById('searchInput');
+    const stationListEl = document.getElementById('stationList');
+    const currentTitleEl = document.getElementById('currentTitle');
+    const currentFreqEl = document.getElementById('currentFreq');
+    const statusTextEl = document.getElementById('statusText');
+    const signalBadgeEl = document.getElementById('signalBadge');
+    const signalTextEl = document.getElementById('signalText');
+    const playerProgressEl = document.getElementById('playerProgress');
+    const spectrumEl = document.getElementById('spectrumBars');
+    const iconPlayEl = document.getElementById('iconPlay');
+    const iconPauseEl = document.getElementById('iconPause');
+    const searchInputEl = document.getElementById('searchInput');
+    const searchClearEl = document.getElementById('searchClear');
+    const volumeSliderEl = document.getElementById('volumeSlider');
+    const volumeValEl = document.getElementById('volumeVal');
 
-    // Update nombor lencana tab
-    const elRadioCount = document.getElementById('radioCountBadge');
-    const elRayaCount = document.getElementById('rayaCountBadge');
-    const elHeaderTotal = document.getElementById('headerTotalStats');
-    if (elRadioCount) elRadioCount.textContent = (customUserStations.length + baseRadioStations.length);
-    if (elRayaCount) elRayaCount.textContent = baseRayaSongs.length;
-    if (elHeaderTotal) elHeaderTotal.textContent = `${baseRayaSongs.length} LAGU RAYA • ${customUserStations.length + baseRadioStations.length} STESEN RADIO`;
-
-    // Tukar View Antara Lagu Raya & Radio Live
-    function switchMainView(view) {
-      currentMainView = view;
-      const tabRaya = document.getElementById('tabRaya');
-      const tabRadio = document.getElementById('tabRadio');
-      const rayaBanner = document.getElementById('rayaShowcaseBanner');
-      const radioChips = document.getElementById('radioCategoryChips');
-      const addBanner = document.getElementById('addStationBanner');
-
-      if (view === 'raya') {
-        tabRaya.classList.add('active');
-        tabRadio.classList.remove('active');
-        if (rayaBanner) rayaBanner.style.display = 'block';
-        if (radioChips) radioChips.style.display = 'none';
-        if (addBanner) addBanner.style.display = 'none';
-        searchInput.placeholder = 'Cari tajuk lagu raya atau penyanyi...';
-      } else {
-        tabRadio.classList.add('active');
-        tabRaya.classList.remove('active');
-        if (rayaBanner) rayaBanner.style.display = 'none';
-        if (radioChips) radioChips.style.display = 'flex';
-        if (addBanner) addBanner.style.display = 'block';
-        searchInput.placeholder = 'Cari nama stesen radio, frekuensi, atau negeri...';
-      }
-      renderStations();
+    // Restore volume
+    const savedVol = localStorage.getItem('myradio_volume');
+    if (savedVol !== null) {
+      volumeSliderEl.value = savedVol;
+      audio.volume = Number(savedVol) / 100;
+      volumeValEl.textContent = savedVol + '%';
+    } else {
+      audio.volume = 0.85;
     }
 
-    // Papar Senarai Mengikut Folder Terpilih
-    function renderStations() {
-      stationList.innerHTML = '';
-      const query = searchInput.value.toLowerCase().trim();
+    volumeSliderEl.addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      audio.volume = val / 100;
+      audio.muted = false;
+      volumeValEl.textContent = val + '%';
+      localStorage.setItem('myradio_volume', String(val));
+    });
 
-      if (currentMainView === 'raya') {
-        currentStationList = baseRayaSongs.filter(s => {
-          return s.name.toLowerCase().includes(query) || (s.genre && s.genre.toLowerCase().includes(query));
+    function toggleMute() {
+      audio.muted = !audio.muted;
+      volumeValEl.textContent = audio.muted ? 'MUTE' : volumeSliderEl.value + '%';
+    }
+
+    function getAllStations() {
+      return [...customUserStations, ...baseRadioStations];
+    }
+
+    function updateCounts() {
+      const all = getAllStations();
+      document.getElementById('countSemua').textContent = all.length;
+      document.getElementById('countMy8090').textContent = all.filter(s => s.category === 'my8090').length;
+      document.getElementById('countIndo2000').textContent = all.filter(s => s.category === 'indo2000').length;
+      document.getElementById('countGalau').textContent = all.filter(s => s.category === 'galau').length;
+      document.getElementById('countFav').textContent = all.filter(s => favoriteIds.includes(s.id)).length;
+    }
+
+    function setSignalState(state, label) {
+      signalBadgeEl.classList.remove('live', 'error');
+      if (state === 'live') signalBadgeEl.classList.add('live');
+      if (state === 'error') signalBadgeEl.classList.add('error');
+      signalTextEl.textContent = label;
+    }
+
+    function startSpectrum() {
+      spectrumEl.classList.add('active');
+      if (spectrumTimer) return;
+      const bars = spectrumEl.querySelectorAll('.spec-bar');
+      spectrumTimer = setInterval(() => {
+        bars.forEach((bar) => {
+          const h = 18 + Math.floor(Math.random() * 82);
+          bar.style.height = h + '%';
         });
-      } else {
-        const allRadio = [...customUserStations, ...baseRadioStations];
-        currentStationList = allRadio.filter(s => {
-          const matchCategory = currentFilter === 'semua' || s.category === currentFilter;
-          const matchSearch = s.name.toLowerCase().includes(query) || 
-            (s.genre && s.genre.toLowerCase().includes(query)) ||
-            (s.category && s.category.toLowerCase().includes(query)) ||
-            (s.state && s.state.toLowerCase().includes(query)) ||
-            (s.freq && s.freq.toLowerCase().includes(query));
-          return matchCategory && matchSearch;
-        });
+      }, 140);
+    }
+
+    function stopSpectrum() {
+      spectrumEl.classList.remove('active');
+      if (spectrumTimer) {
+        clearInterval(spectrumTimer);
+        spectrumTimer = null;
       }
-
-      if (currentStationList.length === 0) {
-        stationList.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: #86efac; padding: 50px 0; font-size: 13px;">Tiada siaran / lagu dijumpai.</div>';
-        return;
-      }
-
-      currentStationList.forEach((st, idx) => {
-        const isCurrent = activeTrack && activeTrack.id === st.id;
-        const card = document.createElement('div');
-        card.className = 'station-card ' + (isCurrent && isPlaying ? 'playing' : '');
-        card.onclick = () => playItem(st, currentStationList);
-
-        const badgeLabel = currentMainView === 'raya' 
-          ? (isCurrent && isPlaying ? 'SEDANG DIMAINKAN' : 'LAGU RAYA') 
-          : (isCurrent && isPlaying ? 'LIVE ON AIR' : (st.freq || 'RADIO'));
-
-        card.innerHTML = `
-          <div class="station-icon">${st.icon || (currentMainView === 'raya' ? '🌙' : '📻')}</div>
-          <div class="station-info">
-            <div class="station-name">${st.name}</div>
-            <div class="station-genre">${st.genre || ''}</div>
-          </div>
-          <div style="display:flex; align-items:center;">
-            <div class="eq-container">
-              <div class="eq-bar"></div>
-              <div class="eq-bar"></div>
-              <div class="eq-bar"></div>
-              <div class="eq-bar"></div>
-            </div>
-            <div class="badge-status">${badgeLabel}</div>
-          </div>
-        `;
-        stationList.appendChild(card);
+      spectrumEl.querySelectorAll('.spec-bar').forEach((bar) => {
+        bar.style.height = '20%';
       });
     }
 
-    // Main Lagu / Stesen
-    function playItem(item, contextList) {
+    function toggleFavorite(event, id) {
+      event.stopPropagation();
+      if (favoriteIds.includes(id)) {
+        favoriteIds = favoriteIds.filter(f => f !== id);
+      } else {
+        favoriteIds.push(id);
+      }
+      localStorage.setItem('myradio_favorites', JSON.stringify(favoriteIds));
+      updateCounts();
+      renderStations();
+    }
+
+    function renderStations() {
+      updateCounts();
+      stationListEl.innerHTML = '';
+      const query = searchInputEl.value.toLowerCase().trim();
+      searchClearEl.classList.toggle('visible', query.length > 0);
+
+      const all = getAllStations();
+      currentStationList = all.filter((s) => {
+        const matchCat =
+          currentFilter === 'semua' ||
+          (currentFilter === 'fav' ? favoriteIds.includes(s.id) : s.category === currentFilter);
+        const matchQuery =
+          !query ||
+          s.name.toLowerCase().includes(query) ||
+          (s.genre && s.genre.toLowerCase().includes(query)) ||
+          (s.freq && s.freq.toLowerCase().includes(query)) ||
+          (s.state && s.state.toLowerCase().includes(query));
+        return matchCat && matchQuery;
+      });
+
+      if (currentStationList.length === 0) {
+        stationListEl.innerHTML = '<div class="state-empty">Tiada stesen sepadan ditemui. Cuba kata kunci atau kategori lain.</div>';
+        return;
+      }
+
+      currentStationList.forEach((st) => {
+        const isCurrent = activeTrack && activeTrack.id === st.id;
+        const isFav = favoriteIds.includes(st.id);
+        const freqParts = (st.freq || 'WEB HD').split(' ');
+        const freqNum = freqParts[0];
+        const freqUnit = freqParts[1] || 'STREAM';
+
+        const card = document.createElement('div');
+        card.className = 'station-card' + (isCurrent ? ' active' : '');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.onclick = () => playItem(st);
+        card.onkeydown = (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            playItem(st);
+          }
+        };
+
+        const catLabel = CATEGORY_LABELS[st.category] || st.category;
+        const codecLabel = st.codec || (st.type === 'hls' ? 'HLS' : 'AAC');
+
+        card.innerHTML = `
+          <div class="station-left">
+            <div class="station-freq-box">
+              <span class="freq-main">${freqNum}</span>
+              <span class="freq-unit">${freqUnit}</span>
+            </div>
+            <div class="station-info">
+              <div class="station-name-row">
+                <div class="station-name">${st.name}</div>
+              </div>
+              <div class="station-genre">${st.genre || ''}</div>
+              <div class="station-tags">
+                <span class="tag-pill">${catLabel}</span>
+                <span>${codecLabel}</span>
+                <span>${st.state || ''}</span>
+              </div>
+            </div>
+          </div>
+          <div class="station-right">
+            <button type="button" class="fav-btn ${isFav ? 'is-fav' : ''}" onclick="toggleFavorite(event, '${st.id}')" aria-label="Tanda kegemaran ${st.name}">
+              ${isFav ? '★' : '☆'}
+            </button>
+          </div>
+        `;
+        stationListEl.appendChild(card);
+      });
+    }
+
+    function playItem(item) {
       if (!item) return;
       activeTrack = item;
 
-      if (item.category === 'raya' || currentMainView === 'raya') {
-        isRayaAutoplay = true;
-        document.getElementById('autoplayStatusBadge').innerText = '▶ Autoplay Aktif';
-      }
-
-      currentTitle.innerText = item.name;
-      statusText.innerText = (item.category === 'raya') ? "Menyediakan Lagu Raya Aidilfitri..." : "Menghubungkan ke Audio Stream...";
-      liveIndicator.style.display = "inline-block";
-      playerProgress.classList.add('active');
+      currentTitleEl.textContent = item.name;
+      currentFreqEl.textContent = `${item.freq || 'WEB HD'} · ${item.codec || 'HD'}`;
+      statusTextEl.textContent = item.genre || 'Menghubungkan ke stream audio...';
+      setSignalState('connecting', 'CONNECTING');
+      playerProgressEl.classList.add('loading');
 
       if (hls) {
         hls.destroy();
@@ -1277,217 +1388,197 @@
       }
 
       if (item.url.includes('.m3u8') || item.type === 'hls') {
-        if (Hls.isSupported()) {
+        if (typeof Hls !== 'undefined' && Hls.isSupported()) {
           hls = new Hls({ enableWorker: true, lowLatencyMode: true });
           hls.loadSource(item.url);
           hls.attachMedia(audio);
           hls.on(Hls.Events.MANIFEST_PARSED, () => {
-            audio.play().catch(e => console.log('Autoplay ditahan:', e));
+            audio.play().catch(() => {});
           });
           hls.on(Hls.Events.ERROR, (event, data) => {
             if (data.fatal) {
-              statusText.innerText = "Gagal menyambung siaran stream.";
-              playerProgress.classList.remove('active');
+              setSignalState('error', 'OFFLINE');
+              statusTextEl.textContent = 'Gagal menyambung stream HLS. Cuba stesen lain.';
+              playerProgressEl.classList.remove('loading');
+              stopSpectrum();
             }
           });
         } else if (audio.canPlayType('application/vnd.apple.mpegurl')) {
           audio.src = item.url;
-          audio.play().catch(e => console.log(e));
+          audio.play().catch(() => {});
         }
       } else {
         audio.src = item.url;
-        audio.play().catch(e => console.log(e));
+        audio.play().catch(() => {});
       }
 
       updateMediaSession(item);
       renderStations();
     }
 
-    // Butang Autoplay Semua Lagu Raya
-    function startRayaAutoplay(shuffle = false) {
-      switchMainView('raya');
-      isRayaAutoplay = true;
-      document.getElementById('autoplayStatusBadge').innerText = '▶ Autoplay Berterusan Aktif';
-
-      let list = [...baseRayaSongs];
-      if (list.length === 0) return;
-
-      if (shuffle) {
-        const randIdx = Math.floor(Math.random() * list.length);
-        playItem(list[randIdx], list);
-      } else {
-        playItem(list[0], list);
-      }
-    }
-
-    // Main Lagu Seterusnya (Autoplay & Next)
     function playNext() {
-      const list = (activeTrack && activeTrack.category === 'raya') ? baseRayaSongs : (currentStationList.length > 0 ? currentStationList : baseRadioStations);
-      if (!list || list.length === 0) return;
-
-      let currentIndex = -1;
-      if (activeTrack) {
-        currentIndex = list.findIndex(s => s.id === activeTrack.id);
-      }
-
-      let nextIndex = (currentIndex + 1) % list.length;
-      playItem(list[nextIndex], list);
+      const list = currentStationList.length > 0 ? currentStationList : getAllStations();
+      if (!list.length) return;
+      const idx = activeTrack ? list.findIndex(s => s.id === activeTrack.id) : -1;
+      playItem(list[(idx + 1) % list.length]);
     }
 
-    // Main Lagu Sebelumnya
     function playPrev() {
-      const list = (activeTrack && activeTrack.category === 'raya') ? baseRayaSongs : (currentStationList.length > 0 ? currentStationList : baseRadioStations);
-      if (!list || list.length === 0) return;
-
-      let currentIndex = -1;
-      if (activeTrack) {
-        currentIndex = list.findIndex(s => s.id === activeTrack.id);
-      }
-
-      let prevIndex = (currentIndex - 1 + list.length) % list.length;
-      playItem(list[prevIndex], list);
+      const list = currentStationList.length > 0 ? currentStationList : getAllStations();
+      if (!list.length) return;
+      const idx = activeTrack ? list.findIndex(s => s.id === activeTrack.id) : 0;
+      playItem(list[(idx - 1 + list.length) % list.length]);
     }
 
     function togglePlay() {
       if (!activeTrack) {
-        if (currentMainView === 'raya' && baseRayaSongs.length > 0) {
-          startRayaAutoplay(false);
-        } else if (baseRadioStations.length > 0) {
-          playItem(baseRadioStations[0], baseRadioStations);
-        }
+        const list = currentStationList.length > 0 ? currentStationList : getAllStations();
+        if (list.length > 0) playItem(list[0]);
         return;
       }
       if (audio.paused) {
-        audio.play().catch(e => console.log(e));
+        audio.play().catch(() => {});
       } else {
         audio.pause();
       }
     }
 
-    // ==========================================
-    // AUTO-PLAY SETERUSNYA BILA LAGU HABIS
-    // ==========================================
-    audio.addEventListener('ended', () => {
-      console.log('Lagu tamat, memainkan lagu seterusnya secara automatik...');
-      if (activeTrack && activeTrack.category === 'raya' && isRayaAutoplay) {
-        playNext();
-      } else if (currentMainView === 'raya') {
-        playNext();
-      }
-    });
-
     audio.addEventListener('playing', () => {
       isPlaying = true;
-      btnPlay.innerText = '⏸';
-      statusText.innerText = (activeTrack && activeTrack.category === 'raya') ? "Sedang Memainkan Lagu Raya (Autoplay On)" : "Sedang Bersiaran Secara Langsung";
-      playerProgress.classList.remove('active');
+      iconPlayEl.style.display = 'none';
+      iconPauseEl.style.display = 'block';
+      setSignalState('live', 'ON AIR');
+      playerProgressEl.classList.remove('loading');
+      startSpectrum();
       renderStations();
     });
 
     audio.addEventListener('pause', () => {
       isPlaying = false;
-      btnPlay.innerText = '▶';
-      statusText.innerText = "Siaran Dijeda";
-      playerProgress.classList.remove('active');
-      renderStations();
+      iconPlayEl.style.display = 'block';
+      iconPauseEl.style.display = 'none';
+      setSignalState('standby', 'PAUSED');
+      playerProgressEl.classList.remove('loading');
+      stopSpectrum();
     });
 
     audio.addEventListener('waiting', () => {
-      statusText.innerText = "Buffering Audio HD...";
-      playerProgress.classList.add('active');
+      setSignalState('connecting', 'BUFFERING');
+      playerProgressEl.classList.add('loading');
     });
 
     audio.addEventListener('error', () => {
-      statusText.innerText = "Siaran menghadapi masalah rangkaian.";
-      playerProgress.classList.remove('active');
-      if (activeTrack && activeTrack.category === 'raya') {
-        setTimeout(playNext, 2000);
-      }
+      isPlaying = false;
+      iconPlayEl.style.display = 'block';
+      iconPauseEl.style.display = 'none';
+      setSignalState('error', 'ERROR');
+      statusTextEl.textContent = 'Ralat sambungan stream. Cuba pilih stesen lain.';
+      playerProgressEl.classList.remove('loading');
+      stopSpectrum();
     });
 
     function updateMediaSession(item) {
       if ('mediaSession' in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: item.name,
-          artist: item.genre || 'MyRadio Aidilfitri',
-          album: (item.category === 'raya') ? 'Kompilasi Lagu Raya Sepanjang Zaman' : 'Radio Malaysia Live',
-          artwork: [
-            { src: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=512&q=80', sizes: '512x512', type: 'image/jpeg' }
-          ]
+          artist: item.genre || 'MYRADIO.FM',
+          album: CATEGORY_LABELS[item.category] || 'MYRADIO Digital'
         });
-
         navigator.mediaSession.setActionHandler('play', () => audio.play());
         navigator.mediaSession.setActionHandler('pause', () => audio.pause());
-        navigator.mediaSession.setActionHandler('previoustrack', () => playPrev());
-        navigator.mediaSession.setActionHandler('nexttrack', () => playNext());
+        navigator.mediaSession.setActionHandler('previoustrack', playPrev);
+        navigator.mediaSession.setActionHandler('nexttrack', playNext);
       }
     }
 
-    function filterCategory(cat) {
+    function filterCategory(cat, btnEl) {
       currentFilter = cat;
-      document.querySelectorAll('#radioCategoryChips .chip').forEach(c => c.classList.remove('active'));
-      if (event && event.target) {
-        event.target.classList.add('active');
-      }
+      document.querySelectorAll('#categoryTabs .tab-chip').forEach(c => c.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
       renderStations();
     }
 
-    document.getElementById('searchInput').addEventListener('input', renderStations);
+    function clearSearch() {
+      searchInputEl.value = '';
+      renderStations();
+      searchInputEl.focus();
+    }
 
+    searchInputEl.addEventListener('input', renderStations);
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') {
+        if (e.key === 'Escape') {
+          closeAddModal();
+          closeTimerModal();
+        }
+        return;
+      }
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === 'ArrowRight') {
+        playNext();
+      } else if (e.key === 'ArrowLeft') {
+        playPrev();
+      } else if (e.key === 'Escape') {
+        closeAddModal();
+        closeTimerModal();
+      }
+    });
+
+    // Modals
     function openAddModal() {
-      document.getElementById('addModal').style.display = 'flex';
+      document.getElementById('addModal').classList.add('open');
+      document.getElementById('newStationName').focus();
     }
     function closeAddModal() {
-      document.getElementById('addModal').style.display = 'none';
+      document.getElementById('addModal').classList.remove('open');
     }
 
     function saveNewStation() {
       const name = document.getElementById('newStationName').value.trim();
-      const cat = document.getElementById('newStationCategory').value.trim().toLowerCase() || 'popular';
+      const cat = document.getElementById('newStationCategory').value;
       const url = document.getElementById('newStationUrl').value.trim();
 
       if (!name || !url) {
-        alert('Sila isikan Nama Stesen dan URL Stream.');
+        alert('Sila masukkan Nama Stesen dan URL Stream.');
         return;
       }
 
       const newSt = {
         id: 'custom_' + Date.now(),
         name: name,
-        genre: 'Stesen Pilihan Peribadi',
+        freq: 'CUSTOM',
+        genre: 'Stesen Tambahan Pengguna',
         category: cat,
-        icon: '📻',
+        state: 'Peribadi',
+        codec: url.includes('.m3u8') ? 'HLS' : 'STREAM',
         url: url,
         type: url.includes('.m3u8') ? 'hls' : 'audio'
       };
 
       customUserStations.unshift(newSt);
       localStorage.setItem('myradio_user_added', JSON.stringify(customUserStations));
-      const elRadioCount = document.getElementById('radioCountBadge');
-      if (elRadioCount) elRadioCount.textContent = (customUserStations.length + baseRadioStations.length);
-      const elHeaderTotal = document.getElementById('headerTotalStats');
-      if (elHeaderTotal) elHeaderTotal.textContent = `${baseRayaSongs.length} LAGU RAYA • ${customUserStations.length + baseRadioStations.length} STESEN RADIO`;
-
+      document.getElementById('newStationName').value = '';
+      document.getElementById('newStationUrl').value = '';
       closeAddModal();
-      switchMainView('radio');
-      playItem(newSt, customUserStations);
+      playItem(newSt);
     }
 
-    // ==========================================
-    // SLEEP TIMER
-    // ==========================================
     function openTimerModal() {
-      document.getElementById('timerModal').style.display = 'flex';
+      document.getElementById('timerModal').classList.add('open');
     }
     function closeTimerModal() {
-      document.getElementById('timerModal').style.display = 'none';
+      document.getElementById('timerModal').classList.remove('open');
     }
 
     function setSleepTimer(mins) {
       cancelSleepTimer();
       sleepTimerSeconds = mins * 60;
       updateTimerBadge();
-
       sleepTimerInterval = setInterval(() => {
         sleepTimerSeconds--;
         updateTimerBadge();
@@ -1508,37 +1599,33 @@
     }
 
     function updateTimerBadge() {
+      const btn = document.getElementById('btnTimer');
       const badge = document.getElementById('timerBadgeText');
       if (sleepTimerSeconds > 0) {
-        const m = Math.floor(sleepTimerSeconds / 60);
-        badge.innerText = `${m}m`;
+        const m = Math.ceil(sleepTimerSeconds / 60);
+        badge.textContent = m + 'm';
+        btn.classList.add('has-timer');
       } else {
-        badge.innerText = '';
+        badge.textContent = 'Tidur';
+        btn.classList.remove('has-timer');
       }
     }
 
-    // ==========================================
-    // WAKTU SOLAT JAKIM & JAM DIGITAL
-    // ==========================================
+    // Clock & Waktu Solat
     let currentPrayerData = null;
     let selectedSolatZone = localStorage.getItem('myradio_solat_zone') || 'WLY01';
 
     function updateMalaysiaClock() {
       const now = new Date();
-      const hours = String(now.getHours()).padStart(2, '0');
-      const mins = String(now.getMinutes()).padStart(2, '0');
-      const secs = String(now.getSeconds()).padStart(2, '0');
-      const clockEl = document.getElementById('liveClock');
-      if (clockEl) clockEl.textContent = hours + ':' + mins + ':' + secs;
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('liveClock').textContent = `${h}:${m}:${s}`;
 
       const days = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
       const months = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
-      const dayName = days[now.getDay()];
-      const dayNum = now.getDate();
-      const monthName = months[now.getMonth()];
-      const year = now.getFullYear();
-      const calEl = document.getElementById('liveCalendar');
-      if (calEl) calEl.textContent = dayName + ', ' + dayNum + ' ' + monthName + ' ' + year;
+      document.getElementById('liveCalendar').textContent =
+        `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]}`;
 
       calculateNextSolat(now);
     }
@@ -1546,19 +1633,13 @@
     async function fetchPrayerTimes(zone) {
       const selectEl = document.getElementById('solatZoneSelect');
       if (selectEl) selectEl.value = zone;
-      
       try {
         const res = await fetch('https://api.waktusolat.app/solat/' + zone);
-        if (!res.ok) throw new Error('Rangkaian bermasalah');
+        if (!res.ok) throw new Error('Network error');
         const data = await res.json();
         if (data && data.prayerTime && data.prayerTime.length > 0) {
-          const now = new Date();
-          const todayDate = now.getDate();
-          const todayEntry = data.prayerTime.find(function(item) {
-            const d = parseInt(item.date.split('-')[0], 10);
-            return d === todayDate;
-          }) || data.prayerTime[0];
-
+          const todayDate = new Date().getDate();
+          const todayEntry = data.prayerTime.find(item => parseInt(item.date.split('-')[0], 10) === todayDate) || data.prayerTime[0];
           currentPrayerData = todayEntry;
           localStorage.setItem('myradio_cached_solat_' + zone, JSON.stringify(todayEntry));
           displayPrayerTimes(todayEntry);
@@ -1579,7 +1660,7 @@
       const m = parts[1];
       const ampm = hour >= 12 ? 'PM' : 'AM';
       hour = hour % 12 || 12;
-      return hour + ':' + m + ' ' + ampm;
+      return `${hour}:${m} ${ampm}`;
     }
 
     function displayPrayerTimes(entry) {
@@ -1605,10 +1686,9 @@
 
       const currentMins = now.getHours() * 60 + now.getMinutes();
       let nextWaktu = null;
+      document.querySelectorAll('.solat-slot').forEach(el => el.classList.remove('current-solat'));
 
-      document.querySelectorAll('.solat-item').forEach(el => el.classList.remove('current-solat'));
-
-      for (let p of prayers) {
+      for (const p of prayers) {
         if (!p.time) continue;
         const [h, m] = p.time.split(':').map(Number);
         const pMins = h * 60 + m;
@@ -1620,18 +1700,18 @@
 
       if (!nextWaktu && prayers[0].time) {
         const [h, m] = prayers[0].time.split(':').map(Number);
-        const pMins = (24 * 60) + (h * 60 + m);
-        nextWaktu = { ...prayers[0], diff: pMins - currentMins };
+        nextWaktu = { ...prayers[0], diff: (24 * 60) + (h * 60 + m) - currentMins };
       }
 
       if (nextWaktu) {
-        const activeSlot = document.getElementById(nextWaktu.slotId);
-        if (activeSlot) activeSlot.classList.add('current-solat');
-
+        const slot = document.getElementById(nextWaktu.slotId);
+        if (slot) slot.classList.add('current-solat');
         const hrs = Math.floor(nextWaktu.diff / 60);
         const mins = nextWaktu.diff % 60;
-        document.getElementById('nextSolatTitle').textContent = `⏳ Waktu Seterusnya: ${nextWaktu.name} (${format12h(nextWaktu.time)})`;
-        document.getElementById('solatCountdown').textContent = `${hrs > 0 ? hrs + 'j ' : ''}${mins}m`;
+        document.getElementById('nextSolatTitle').textContent =
+          `Seterusnya: ${nextWaktu.name} (${format12h(nextWaktu.time)})`;
+        document.getElementById('solatCountdown').textContent =
+          `(${hrs > 0 ? hrs + 'j ' : ''}${mins}m lagi)`;
       }
     }
 
@@ -1641,18 +1721,14 @@
       fetchPrayerTimes(newZone);
     }
 
-    // ==========================================
-    // INITIALIZATION
-    // ==========================================
+    // Init
     renderStations();
     setInterval(updateMalaysiaClock, 1000);
     updateMalaysiaClock();
     fetchPrayerTimes(selectedSolatZone);
 
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js')
-        .then(() => console.log('SW Aidilfitri didaftarkan.'))
-        .catch(err => console.log('SW Error:', err));
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   </script>
 </body>
