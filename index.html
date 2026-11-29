@@ -1153,9 +1153,6 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
           <span id="timerBadgeText">Tidur</span>
         </button>
-        <button type="button" class="icon-btn" onclick="openYtKeyModal()" aria-label="Tetapan YouTube">
-          <span>YT Key</span>
-        </button>
         <button type="button" class="icon-btn" onclick="openAddModal()" aria-label="Tambah Stesen">
           <span>+ Stesen</span>
         </button>
@@ -1260,10 +1257,9 @@
           <span class="search-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </span>
-          <input type="text" class="search-input" id="searchInput" placeholder="Cari lagu atau tampal pautan YouTube..." autocomplete="off">
+          <input type="text" class="search-input" id="searchInput" placeholder="Cari stesen radio..." autocomplete="off">
           <button type="button" class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="Kosongkan carian">&times;</button>
         </div>
-        <button type="button" class="btn-yt-search" onclick="handleYouTubeSearchOrPlay()">Cari YT</button>
       </div>
     </section>
 
@@ -1990,7 +1986,8 @@
     searchInputEl.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        handleYouTubeSearchOrPlay();
+        // YouTube dibuang — Enter sekarang cuma tapis stesen radio sedia ada.
+        renderStations();
       }
     });
 

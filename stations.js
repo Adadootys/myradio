@@ -1,59 +1,10 @@
 const RADIO_STATIONS = [
   // ==========================================
-  // 80-90AN MALAYSIA (YOUTUBE & LAGU NONSTOP)
+  // 80-90AN MALAYSIA (LAGU NONSTOP - RADIO SAHAJA, YOUTUBE DIBUANG)
   // ==========================================
-  {
-    "id": "yt_rockkapak_album",
-    "name": "Rock Kapak Malaysia 80an-90an (Full Album)",
-    "freq": "YOUTUBE",
-    "genre": "Himpunan Lagu Slow Rock Paling Menyentuh Hati",
-    "category": "my8090",
-    "lang": "Melayu",
-    "state": "Video & Audio",
-    "codec": "YT HD",
-    "videoId": "6IIXmhIvrsE",
-    "url": "https://www.youtube.com/watch?v=6IIXmhIvrsE",
-    "type": "youtube"
-  },
-  {
-    "id": "yt_jiwang_8090",
-    "name": "Lagu Jiwang & Rock Lagenda 80an-90an",
-    "freq": "YOUTUBE",
-    "genre": "Kumpulan Lagu Rock Malaysia Terbaik Tanpa DJ",
-    "category": "my8090",
-    "lang": "Melayu",
-    "state": "Video & Audio",
-    "codec": "YT HD",
-    "videoId": "H47NLywWFC0",
-    "url": "https://www.youtube.com/watch?v=H47NLywWFC0",
-    "type": "youtube"
-  },
-  {
-    "id": "yt_iklim_suci",
-    "name": "Iklim - Suci Dalam Debu",
-    "freq": "YOUTUBE",
-    "genre": "Slow Rock Lagenda 90-an Malaysia",
-    "category": "my8090",
-    "lang": "Melayu",
-    "state": "Video & Audio",
-    "codec": "YT HD",
-    "videoId": "aExlCvgE1_M",
-    "url": "https://www.youtube.com/watch?v=aExlCvgE1_M",
-    "type": "youtube"
-  },
-  {
-    "id": "yt_wings_rashidah",
-    "name": "Wings - Taman Rashidah Utama",
-    "freq": "YOUTUBE",
-    "genre": "Rock Kapak Klasik 80-an Malaysia",
-    "category": "my8090",
-    "lang": "Melayu",
-    "state": "Video & Audio",
-    "codec": "YT HD",
-    "videoId": "WZ3hxwMawZQ",
-    "url": "https://www.youtube.com/watch?v=WZ3hxwMawZQ",
-    "type": "youtube"
-  },
+
+
+
   {
     "id": "slowrock90s_stream",
     "name": "Slow Rock 90s Malaysia",
