@@ -1,7 +1,7 @@
 {
-  "name": "MYRADIO.FM | 80-90an Malaysia, Indo 2000 & Galau",
+  "name": "MYRADIO.FM | Lagu 80-90an Malaysia & Galau",
   "short_name": "MYRADIO",
-  "description": "Stesen Radio Digital Moden: 80-90an Malaysia, Indo 2000-an dan Radio Galau",
+  "description": "Pemain Lagu 80-90an Malaysia (Tanpa DJ) dan Galau Radio",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0b0d10",

@@ -1,12 +1,108 @@
 const RADIO_STATIONS = [
   // ==========================================
-  // 80-90AN MALAYSIA (LAGU SAHAJA)
+  // 80-90AN MALAYSIA (LAGU SAHAJA, TIADA CAKAP)
   // ==========================================
   {
-    "id": "slowrock90s",
-    "name": "Slow Rock 90s Malaysia",
-    "freq": "WEB HD",
-    "genre": "Rock Kapak, Slow Rock & Balada 90-an",
+    "id": "top40_rockkapak",
+    "name": "Top 40 Rock Kapak 80-90an (Nonstop)",
+    "freq": "MP3 MIX",
+    "genre": "Kompilasi Rock Kapak & Jiwang 80-an 90-an Malaysia",
+    "category": "my8090",
+    "lang": "Melayu",
+    "state": "Malaysia",
+    "codec": "MP3",
+    "url": "https://archive.org/download/yt-1s.io-top-40-rock-kapak-malaysia-80-dan-90an-lagu-90an-melayu-rock-jiwang-lag/yt1s.io%20-%20Top%2040%20rock%20Kapak%20Malaysia%2080%20dan%2090an%20-%20Lagu%2090an%20Melayu%20Rock%20Jiwang%20-%20Lagu%20Rock%20Kapak%20Nostalgia%20%28128%20kbps%29.mp3",
+    "type": "mp3"
+  },
+  {
+    "id": "slowrock_90s_mix",
+    "name": "Lagu Rock Kapak & Slow Rock 90an (Nonstop)",
+    "freq": "MP3 MIX",
+    "genre": "Lagu Lama Malaysia 90-an & Jiwang Slow Rock",
+    "category": "my8090",
+    "lang": "Melayu",
+    "state": "Malaysia",
+    "codec": "MP3",
+    "url": "https://archive.org/download/yt-1s.io-top-40-rock-kapak-malaysia-80-dan-90an-lagu-90an-melayu-rock-jiwang-lag/yt1s.io%20-%20Lagu%20Rock%20Kapak%20Malaysia%2090an%20-%20Lagu%20Lama%20Malaysia%20Populer%2090an%20-%20Lagu%20Jiiwang%20Slow%20Rock%20%28128%20kbps%29.mp3",
+    "type": "mp3"
+  },
+  {
+    "id": "search_isabella",
+    "name": "Search - Isabella",
+    "freq": "1989",
+    "genre": "Rock Kapak Klasik 80-an Malaysia",
+    "category": "my8090",
+    "lang": "Melayu",
+    "state": "Malaysia",
+    "codec": "MP3",
+    "url": "https://archive.org/download/MELAYU/ISABELLA.mp3",
+    "type": "mp3"
+  },
+  {
+    "id": "iklim_suci",
+    "name": "Iklim - Suci Dalam Debu",
+    "freq": "1990",
+    "genre": "Slow Rock Lagenda 90-an Malaysia",
+    "category": "my8090",
+    "lang": "Melayu",
+    "state": "Malaysia",
+    "codec": "MP3",
+    "url": "https://archive.org/download/MELAYU/Iklim%20-%20Suci%20Dalam%20Debu%20.mp3",
+    "type": "mp3"
+  },
+  {
+    "id": "exist_alasan",
+    "name": "Exists - Mencari Alasan",
+    "freq": "1995",
+    "genre": "Balada & Slow Rock 90-an Malaysia",
+    "category": "my8090",
+    "lang": "Melayu",
+    "state": "Malaysia",
+    "codec": "MP3",
+    "url": "https://archive.org/download/MELAYU/Exist%20-%20Mencari%20Alasan.mp3",
+    "type": "mp3"
+  },
+  {
+    "id": "exist_ibu",
+    "name": "Exists - Untukmu Ibu",
+    "freq": "1991",
+    "genre": "Lagu Nostalgia 90-an Malaysia",
+    "category": "my8090",
+    "lang": "Melayu",
+    "state": "Malaysia",
+    "codec": "MP3",
+    "url": "https://archive.org/download/Exsit/Untukmu%20Ibu.mp3",
+    "type": "mp3"
+  },
+  {
+    "id": "exist_tirai",
+    "name": "Exists - Mengintai Dari Tirai Kamar",
+    "freq": "1997",
+    "genre": "Slow Rock 90-an Malaysia",
+    "category": "my8090",
+    "lang": "Melayu",
+    "state": "Malaysia",
+    "codec": "MP3",
+    "url": "https://archive.org/download/Exsit/Mengintai%20Dari%20Tirai%20Kamar%20%28Buih%20Jadi%20Permadani%29.mp3",
+    "type": "mp3"
+  },
+  {
+    "id": "exist_rahsia",
+    "name": "Exists - Rahsia Pohon Cemara",
+    "freq": "1993",
+    "genre": "Pop Rock 90-an Malaysia",
+    "category": "my8090",
+    "lang": "Melayu",
+    "state": "Malaysia",
+    "codec": "MP3",
+    "url": "https://archive.org/download/Exsit/Rahsia%20Pohon%20Cemara.mp3",
+    "type": "mp3"
+  },
+  {
+    "id": "slowrock90s_stream",
+    "name": "Slow Rock 90s Malaysia (Stream)",
+    "freq": "24/7",
+    "genre": "Rock Kapak & Slow Rock Tanpa DJ",
     "category": "my8090",
     "lang": "Melayu",
     "state": "Malaysia",
@@ -15,33 +111,9 @@ const RADIO_STATIONS = [
     "type": "audio"
   },
   {
-    "id": "sinarfm",
-    "name": "Sinar FM",
-    "freq": "96.7 FM",
-    "genre": "Retro, Klasik & Hit 80-an 90-an",
-    "category": "my8090",
-    "lang": "Melayu",
-    "state": "Malaysia",
-    "codec": "AAC",
-    "url": "https://stream.rcs.revma.com/azatk0tbv4uvv",
-    "type": "audio"
-  },
-  {
-    "id": "radioklasik",
-    "name": "Radio Klasik (RTM)",
-    "freq": "101.1 FM",
-    "genre": "Muzik Emas Abadi & Nostalgia Melayu",
-    "category": "my8090",
-    "lang": "Melayu",
-    "state": "Malaysia",
-    "codec": "MP3",
-    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_KLASIK.mp3",
-    "type": "audio"
-  },
-  {
     "id": "gegarmuzik",
-    "name": "GeGar Muzik FM",
-    "freq": "WEB HD",
+    "name": "GeGar Muzik FM (Stream)",
+    "freq": "24/7",
     "genre": "Nonstop Lagu Nostalgia Melayu 80an-90an",
     "category": "my8090",
     "lang": "Melayu",
@@ -52,8 +124,8 @@ const RADIO_STATIONS = [
   },
   {
     "id": "musicvault",
-    "name": "Music Vault FM",
-    "freq": "WEB HD",
+    "name": "Music Vault FM (Stream)",
+    "freq": "24/7",
     "genre": "Lagu 80-an, 90-an & Retro Oldies",
     "category": "my8090",
     "lang": "Melayu / EN",
@@ -63,163 +135,15 @@ const RADIO_STATIONS = [
     "type": "audio"
   },
   {
-    "id": "fakhrulnoir",
-    "name": "Fakhrulnoir FM",
-    "freq": "WEB HD",
-    "genre": "Seleksi Muzik Tempatan & Pop Retro",
-    "category": "my8090",
-    "lang": "Melayu",
-    "state": "Malaysia",
-    "codec": "MP3",
-    "url": "https://stream.zeno.fm/z53ycf1iwhnvv",
-    "type": "audio"
-  },
-  {
     "id": "anastation",
-    "name": "ANAstation Radio",
-    "freq": "WEB HD",
+    "name": "ANAstation Radio (Stream)",
+    "freq": "24/7",
     "genre": "Lagu Jiwang, Balada & Kenangan 90-an",
     "category": "my8090",
     "lang": "Melayu",
     "state": "Malaysia",
     "codec": "MP3",
     "url": "https://stream.zeno.fm/tf79rp6qg48uv",
-    "type": "audio"
-  },
-  {
-    "id": "litefm",
-    "name": "Lite FM Malaysia",
-    "freq": "105.7 FM",
-    "genre": "Classic Hits 80s, 90s & Easy Listening",
-    "category": "my8090",
-    "lang": "English",
-    "state": "Malaysia",
-    "codec": "AAC",
-    "url": "https://stream.rcs.revma.com/bn4ex8sbv4uvv",
-    "type": "audio"
-  },
-
-  // ==========================================
-  // INDO 2000
-  // ==========================================
-  {
-    "id": "pramborsfm",
-    "name": "Prambors FM",
-    "freq": "102.2 FM",
-    "genre": "Pop Indo 2000-an & Hits Anak Muda",
-    "category": "indo2000",
-    "lang": "Indonesia",
-    "state": "Jakarta",
-    "codec": "AAC",
-    "url": "https://stream.rcs.revma.com/h77wwp48kxcwv",
-    "type": "audio"
-  },
-  {
-    "id": "genfm",
-    "name": "Gen 98.7 FM Jakarta",
-    "freq": "98.7 FM",
-    "genre": "Suara Musik & Pop Indo 2000s",
-    "category": "indo2000",
-    "lang": "Indonesia",
-    "state": "Jakarta",
-    "codec": "AAC+",
-    "url": "https://ic2.mari.co.id:8443/genfm",
-    "type": "audio"
-  },
-  {
-    "id": "jak101fm",
-    "name": "Jak 101 FM",
-    "freq": "101.0 FM",
-    "genre": "Hits Pop Indonesia & Nostalgia 2000-an",
-    "category": "indo2000",
-    "lang": "Indonesia",
-    "state": "Jakarta",
-    "codec": "HLS",
-    "url": "https://wz.mari.co.id:1936/noice_jakfm/jakfm/playlist.m3u8",
-    "type": "hls"
-  },
-  {
-    "id": "deltafm",
-    "name": "Delta FM",
-    "freq": "99.1 FM",
-    "genre": "Lagu Enak & Pop Indonesia 2000-an",
-    "category": "indo2000",
-    "lang": "Indonesia",
-    "state": "Jakarta",
-    "codec": "AAC",
-    "url": "https://stream.rcs.revma.com/k02rmq48kxcwv",
-    "type": "audio"
-  },
-  {
-    "id": "hardrockfm",
-    "name": "Hard Rock FM",
-    "freq": "87.6 FM",
-    "genre": "Rock, Alternatif & Pop 2000-an",
-    "category": "indo2000",
-    "lang": "Indonesia",
-    "state": "Jakarta",
-    "codec": "MP3",
-    "url": "https://n06.radiojar.com/7csmg90fuqruv",
-    "type": "audio"
-  },
-  {
-    "id": "most1058",
-    "name": "Most 105.8 FM Jakarta",
-    "freq": "105.8 FM",
-    "genre": "Greatest Hits 80s, 90s & Early 2000s",
-    "category": "indo2000",
-    "lang": "Indonesia",
-    "state": "Jakarta",
-    "codec": "HLS",
-    "url": "https://wz.mari.co.id:1936/web_mostfm/mostfm/chunklist_w405836415.m3u8",
-    "type": "hls"
-  },
-  {
-    "id": "mettaswaraindo",
-    "name": "Mettaswara Indonesia",
-    "freq": "WEB HD",
-    "genre": "Pop, Rock & Band Indonesia 2000-an",
-    "category": "indo2000",
-    "lang": "Indonesia",
-    "state": "Indonesia",
-    "codec": "AAC",
-    "url": "https://mettaswara.com:8700/indo",
-    "type": "audio"
-  },
-  {
-    "id": "dengerin",
-    "name": "Dengerin Musik Indonesia",
-    "freq": "WEB HD",
-    "genre": "Nonstop Lagu Pop Indonesia Pilihan",
-    "category": "indo2000",
-    "lang": "Indonesia",
-    "state": "Indonesia",
-    "codec": "MP3",
-    "url": "https://stream.denger.in/",
-    "type": "audio"
-  },
-  {
-    "id": "iswara",
-    "name": "I-Swara Jakarta",
-    "freq": "101.4 FM",
-    "genre": "100% Musik Indonesia Pilihan",
-    "category": "indo2000",
-    "lang": "Indonesia",
-    "state": "Jakarta",
-    "codec": "MP3",
-    "url": "https://stream.radiojar.com/4ywdgup3bnzuv",
-    "type": "audio"
-  },
-  {
-    "id": "sonorafm",
-    "name": "Sonora 92.0 FM Jakarta",
-    "freq": "92.0 FM",
-    "genre": "Pop Klasik & Hits Indonesia",
-    "category": "indo2000",
-    "lang": "Indonesia",
-    "state": "Jakarta",
-    "codec": "MP3",
-    "url": "https://sonora-radio.arenastreaming.com/8130/stream",
     "type": "audio"
   },
 
