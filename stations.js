@@ -1,7 +1,19 @@
 const RADIO_STATIONS = [
   // ==========================================
-  // 80-90AN MALAYSIA
+  // 80-90AN MALAYSIA (LAGU SAHAJA)
   // ==========================================
+  {
+    "id": "slowrock90s",
+    "name": "Slow Rock 90s Malaysia",
+    "freq": "WEB HD",
+    "genre": "Rock Kapak, Slow Rock & Balada 90-an",
+    "category": "my8090",
+    "lang": "Melayu",
+    "state": "Malaysia",
+    "codec": "MP3",
+    "url": "https://stream.zeno.fm/hiut6cwfoneuv",
+    "type": "audio"
+  },
   {
     "id": "sinarfm",
     "name": "Sinar FM",
@@ -27,15 +39,51 @@ const RADIO_STATIONS = [
     "type": "audio"
   },
   {
-    "id": "warna942",
-    "name": "Warna 94.2 FM",
-    "freq": "94.2 FM",
-    "genre": "Klasik Melayu 80-an & 90-an Nusantara",
+    "id": "gegarmuzik",
+    "name": "GeGar Muzik FM",
+    "freq": "WEB HD",
+    "genre": "Nonstop Lagu Nostalgia Melayu 80an-90an",
     "category": "my8090",
     "lang": "Melayu",
-    "state": "Singapura / MY",
+    "state": "Malaysia",
     "codec": "AAC+",
-    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/WARNA942FM_PREM.aac",
+    "url": "https://usa3.fastcast4u.com/proxy/gegarmuzikfm?mp=/1",
+    "type": "audio"
+  },
+  {
+    "id": "musicvault",
+    "name": "Music Vault FM",
+    "freq": "WEB HD",
+    "genre": "Lagu 80-an, 90-an & Retro Oldies",
+    "category": "my8090",
+    "lang": "Melayu / EN",
+    "state": "Malaysia",
+    "codec": "MP3",
+    "url": "https://stream.zeno.fm/zqxbxkviipcvv",
+    "type": "audio"
+  },
+  {
+    "id": "fakhrulnoir",
+    "name": "Fakhrulnoir FM",
+    "freq": "WEB HD",
+    "genre": "Seleksi Muzik Tempatan & Pop Retro",
+    "category": "my8090",
+    "lang": "Melayu",
+    "state": "Malaysia",
+    "codec": "MP3",
+    "url": "https://stream.zeno.fm/z53ycf1iwhnvv",
+    "type": "audio"
+  },
+  {
+    "id": "anastation",
+    "name": "ANAstation Radio",
+    "freq": "WEB HD",
+    "genre": "Lagu Jiwang, Balada & Kenangan 90-an",
+    "category": "my8090",
+    "lang": "Melayu",
+    "state": "Malaysia",
+    "codec": "MP3",
+    "url": "https://stream.zeno.fm/tf79rp6qg48uv",
     "type": "audio"
   },
   {
@@ -48,78 +96,6 @@ const RADIO_STATIONS = [
     "state": "Malaysia",
     "codec": "AAC",
     "url": "https://stream.rcs.revma.com/bn4ex8sbv4uvv",
-    "type": "audio"
-  },
-  {
-    "id": "mixfm",
-    "name": "MIX FM Malaysia",
-    "freq": "94.5 FM",
-    "genre": "90s, 2000s & Throwback Hits",
-    "category": "my8090",
-    "lang": "English",
-    "state": "Malaysia",
-    "codec": "AAC",
-    "url": "https://stream.rcs.revma.com/v5pq3htbv4uvv",
-    "type": "audio"
-  },
-  {
-    "id": "kool101",
-    "name": "Kool 101",
-    "freq": "101.3 FM",
-    "genre": "Retro Hits & Lagu Kenangan Malaysia",
-    "category": "my8090",
-    "lang": "Melayu",
-    "state": "Malaysia",
-    "codec": "AAC",
-    "url": "https://stream.rcs.revma.com/3930238mtd3vv",
-    "type": "audio"
-  },
-  {
-    "id": "gegarmuzik",
-    "name": "Gegar Muzik FM",
-    "freq": "WEB HD",
-    "genre": "Nostalgia Melayu & Pilihan Klasik",
-    "category": "my8090",
-    "lang": "Melayu",
-    "state": "Malaysia",
-    "codec": "AAC+",
-    "url": "https://usa3.fastcast4u.com/proxy/gegarmuzikfm?mp=/1",
-    "type": "audio"
-  },
-  {
-    "id": "nasionalfm",
-    "name": "Nasional FM (RTM)",
-    "freq": "88.5 FM",
-    "genre": "Irama Nusantara & Klasik Pilihan",
-    "category": "my8090",
-    "lang": "Melayu",
-    "state": "Malaysia",
-    "codec": "MP3",
-    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NASIONAL_FM.mp3",
-    "type": "audio"
-  },
-  {
-    "id": "melodyfm",
-    "name": "Melody FM",
-    "freq": "103.0 FM",
-    "genre": "Lagu Emas & Klasik 80an-90an",
-    "category": "my8090",
-    "lang": "Mandarin",
-    "state": "Malaysia",
-    "codec": "AAC",
-    "url": "https://stream.rcs.revma.com/2u1n6dtbv4uvv",
-    "type": "audio"
-  },
-  {
-    "id": "ria897",
-    "name": "Ria 89.7 FM",
-    "freq": "89.7 FM",
-    "genre": "Pop Melayu & Hits 90-an Nusantara",
-    "category": "my8090",
-    "lang": "Melayu",
-    "state": "Singapura / MY",
-    "codec": "AAC+",
-    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/RIA897FM_PREM.aac",
     "type": "audio"
   },
 
