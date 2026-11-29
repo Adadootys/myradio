@@ -267,8 +267,74 @@
       display: block;
     }
 
+    /* FIX: jangan guna display:none pada iframe YouTube — Chrome/Android
+       akan pause/unload player dan lagu berhenti bila video disembunyikan.
+       Mod audio-only kekalkan iframe hidup (1x1px, opacity 0) supaya
+       audio terus main walaupun video tidak nampak. */
     .yt-stage.collapsed {
+      display: block;
+      width: 1px;
+      height: 1px;
+      min-height: 0;
+      max-height: none;
+      aspect-ratio: auto;
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      border: 0;
+      overflow: hidden;
+    }
+
+    /* Minimise ke tetingkap kecil terapung (macam PiP) dalam app. */
+    .yt-stage.minimised {
+      display: block;
+      position: fixed;
+      right: 12px;
+      bottom: 84px;
+      width: min(200px, 55vw);
+      aspect-ratio: 16 / 9;
+      max-height: none;
+      z-index: 999;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Bar mini yang kekal nampak bila video diminimise / audio-only. */
+    .mini-bar {
       display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 998;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .mini-bar.visible {
+      display: flex;
+    }
+
+    .mini-bar .mini-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-bar .mini-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
     }
 
     .yt-stage iframe,
@@ -1142,7 +1208,13 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
           </button>
           <button type="button" class="btn-yt-toggle" id="btnToggleVideo" onclick="toggleYtVideo()">
-            Video
+            Audio Sahaja
+          </button>
+          <button type="button" class="btn-yt-toggle" id="btnMinimiseYt" onclick="minimiseYtPlayer()">
+            Minimise
+          </button>
+          <button type="button" class="btn-yt-toggle" id="btnPipYt" onclick="requestYtPip()">
+            PiP
           </button>
         </div>
 
@@ -1155,6 +1227,16 @@
         </div>
       </div>
     </section>
+
+    <!-- Mini player: kekal nampak bila YouTube diminimise / audio-only -->
+    <div class="mini-bar" id="miniBar" role="region" aria-label="Pemain mini YouTube">
+      <div style="flex:1;min-width:0;">
+        <div class="mini-title" id="miniBarTitle">—</div>
+        <div class="mini-sub" id="miniBarSub">Audio sedang dimainkan · tekan Video untuk kembali</div>
+      </div>
+      <button type="button" class="btn-transport" onclick="togglePlay()" aria-label="Main atau Jeda mini">▶ / ❚❚</button>
+      <button type="button" class="btn-yt-toggle visible" onclick="restoreYtPlayer()">Video</button>
+    </div>
 
     <!-- FILTER & SEARCH -->
     <section class="controls-bar" aria-label="Penapis Stesen">
@@ -1310,6 +1392,8 @@
     let ytReady = false;
     let pendingYtItem = null;
     let ytVideoVisible = true;
+    let ytMinimised = false;
+    let ytWasPlayingBeforeHide = false;
     let ytSearchResults = [];
     let ytApiKey = localStorage.getItem('myradio_yt_api_key') || '';
 
@@ -1508,20 +1592,114 @@
     function stopYouTubeEngine() {
       const wrap = document.getElementById('ytPlayerWrap');
       const btnVid = document.getElementById('btnToggleVideo');
-      if (wrap) wrap.classList.remove('visible');
+      const btnMin = document.getElementById('btnMinimiseYt');
+      const btnPip = document.getElementById('btnPipYt');
+      ytMinimised = false;
+      ytVideoVisible = true;
+      if (wrap) wrap.classList.remove('visible', 'collapsed', 'minimised');
       if (btnVid) btnVid.classList.remove('visible');
+      if (btnMin) btnMin.classList.remove('visible');
+      if (btnPip) btnPip.classList.remove('visible');
+      const bar = document.getElementById('miniBar');
+      if (bar) bar.classList.remove('visible');
       if (ytPlayer && ytReady && ytPlayer.stopVideo) {
         ytPlayer.stopVideo();
       }
     }
 
-    function toggleYtVideo() {
-      ytVideoVisible = !ytVideoVisible;
+    function updateMiniBar() {
+      const bar = document.getElementById('miniBar');
+      const title = document.getElementById('miniBarTitle');
+      if (!bar) return;
+      const show = activeTrack && activeTrack.type === 'youtube' && (!ytVideoVisible || ytMinimised);
+      bar.classList.toggle('visible', !!show);
+      if (show && title) title.textContent = activeTrack.name || 'YouTube';
+    }
+
+    function applyYtVisibility() {
       const wrap = document.getElementById('ytPlayerWrap');
       const btn = document.getElementById('btnToggleVideo');
-      if (wrap) wrap.classList.toggle('collapsed', !ytVideoVisible);
-      if (btn) btn.textContent = ytVideoVisible ? 'Sembunyi Video' : 'Tunjuk Video';
+      const btnMin = document.getElementById('btnMinimiseYt');
+      if (!wrap) return;
+      // Penting: JANGAN display:none iframe. Mod audio-only guna .collapsed
+      // (1x1px, opacity 0) supaya YouTube terus main audio.
+      wrap.classList.toggle('collapsed', !ytVideoVisible);
+      wrap.classList.toggle('minimised', ytMinimised && ytVideoVisible);
+      if (btn) btn.textContent = ytVideoVisible ? 'Audio Sahaja' : 'Tunjuk Video';
+      if (btnMin) btnMin.textContent = ytMinimised ? 'Kembali' : 'Minimise';
+      updateMiniBar();
     }
+
+    function toggleYtVideo() {
+      // Audio Sahaja <-> Video: iframe kekal hidup, cuma disorok 1x1px.
+      ytVideoVisible = !ytVideoVisible;
+      if (ytVideoVisible) ytMinimised = false;
+      applyYtVisibility();
+      // Pastikan ia terus main lepas toggle — sesetengah browser pause
+      // bila saiz iframe berubah.
+      if (ytPlayer && ytReady && ytPlayer.getPlayerState) {
+        try {
+          if (ytPlayer.getPlayerState() === YT.PlayerState.PAUSED && isPlaying) ytPlayer.playVideo();
+        } catch (e) {}
+      }
+    }
+
+    function minimiseYtPlayer() {
+      // Minimise dalam app: video jadi tetingkap kecil terapung, audio jalan.
+      ytMinimised = !ytMinimised;
+      if (ytMinimised) ytVideoVisible = true;
+      applyYtVisibility();
+    }
+
+    function restoreYtPlayer() {
+      ytMinimised = false;
+      ytVideoVisible = true;
+      applyYtVisibility();
+      const wrap = document.getElementById('ytPlayerWrap');
+      if (wrap) wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    async function requestYtPip() {
+      // PiP sebenar: cuba pada <video> dalam iframe YouTube (Chrome/Android).
+      // Cross-origin jadi tak selalu boleh capai — fallback ke Minimise terapung.
+      try {
+        const iframe = ytPlayer && ytPlayer.getIframe ? ytPlayer.getIframe() : document.querySelector('#ytPlayerWrap iframe');
+        if (iframe) {
+          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+          if (iframe.requestPictureInPicture) {
+            await iframe.requestPictureInPicture();
+            return;
+          }
+          const vid = iframe.contentDocument ? iframe.contentDocument.querySelector('video') : null;
+          if (vid && vid.requestPictureInPicture) {
+            await vid.requestPictureInPicture();
+            return;
+          }
+        }
+      } catch (e) {
+        // YouTube block akses cross-origin — guna fallback di bawah.
+      }
+      // Fallback: tetingkap kecil terapung dalam app + arahan PiP Android.
+      ytMinimised = true;
+      ytVideoVisible = true;
+      applyYtVisibility();
+      statusTextEl.textContent = 'PiP sistem tak dapat dibuka dari iframe YouTube — video diminimise terapung. Untuk dengar di luar app, tekan Home: Chrome akan cuba PiP automatik bila Media Session aktif.';
+    }
+
+    // Jangan pause YouTube bila tab/app disembunyikan (minimise / lock screen).
+    // Sebelum ni tiada guard — bila user minimise, session hilang dan lagu berhenti.
+    document.addEventListener('visibilitychange', () => {
+      if (!activeTrack || activeTrack.type !== 'youtube' || !ytPlayer || !ytReady) return;
+      if (document.hidden) {
+        try { ytWasPlayingBeforeHide = ytPlayer.getPlayerState() === YT.PlayerState.PLAYING; } catch (e) {}
+        if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+      } else if (ytWasPlayingBeforeHide) {
+        try {
+          if (ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) ytPlayer.playVideo();
+        } catch (e) {}
+        ytWasPlayingBeforeHide = false;
+      }
+    });
 
     function ensureYouTubeApi() {
       if (window.YT && window.YT.Player) return;
@@ -1545,6 +1723,14 @@
         events: {
           onReady: () => {
             ytReady = true;
+            // Benarkan PiP + autoplay pada iframe yang YouTube cipta.
+            try {
+              const f = ytPlayer.getIframe();
+              if (f) {
+                f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+                f.setAttribute('allowfullscreen', '');
+              }
+            } catch (e) {}
             if (ytPlayer.setVolume) ytPlayer.setVolume(Number(volumeSliderEl.value));
             if (pendingYtItem) {
               const item = pendingYtItem;
@@ -1559,6 +1745,7 @@
               iconPauseEl.style.display = 'block';
               setSignalState('live', 'ON AIR');
               playerProgressEl.classList.remove('loading');
+              if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
               startSpectrum();
             } else if (e.data === YT.PlayerState.PAUSED) {
               isPlaying = false;
@@ -1566,6 +1753,7 @@
               iconPauseEl.style.display = 'none';
               setSignalState('standby', 'PAUSED');
               playerProgressEl.classList.remove('loading');
+              if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
               stopSpectrum();
             } else if (e.data === YT.PlayerState.BUFFERING) {
               setSignalState('connecting', 'BUFFERING');
@@ -1611,14 +1799,13 @@
         stopAudioEngine();
         const wrap = document.getElementById('ytPlayerWrap');
         const btnVid = document.getElementById('btnToggleVideo');
-        if (wrap) {
-          wrap.classList.add('visible');
-          wrap.classList.toggle('collapsed', !ytVideoVisible);
-        }
-        if (btnVid) {
-          btnVid.classList.add('visible');
-          btnVid.textContent = ytVideoVisible ? 'Sembunyi Video' : 'Tunjuk Video';
-        }
+        const btnMin = document.getElementById('btnMinimiseYt');
+        const btnPip = document.getElementById('btnPipYt');
+        if (wrap) wrap.classList.add('visible');
+        if (btnVid) btnVid.classList.add('visible');
+        if (btnMin) btnMin.classList.add('visible');
+        if (btnPip) btnPip.classList.add('visible');
+        applyYtVisibility();
         loadYouTubeTarget(item);
         updateMediaSession(item);
         renderStations();
@@ -1750,17 +1937,30 @@
     });
 
     function updateMediaSession(item) {
-      if ('mediaSession' in navigator) {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: item.name,
-          artist: item.genre || 'MYRADIO.FM',
-          album: CATEGORY_LABELS[item.category] || 'MYRADIO Digital'
-        });
-        navigator.mediaSession.setActionHandler('play', () => audio.play());
-        navigator.mediaSession.setActionHandler('pause', () => audio.pause());
-        navigator.mediaSession.setActionHandler('previoustrack', playPrev);
-        navigator.mediaSession.setActionHandler('nexttrack', playNext);
-      }
+      if (!('mediaSession' in navigator)) return;
+      // FIX lama: handler play/pause hanya kawal <audio> — untuk YouTube,
+      // butang lock-screen / notification langsung tak berfungsi, jadi
+      // Android anggap session mati bila app diminimise.
+      const artwork = item.type === 'youtube' && item.videoId
+        ? [{ src: 'https://i.ytimg.com/vi/' + item.videoId + '/hqdefault.jpg', sizes: '480x360', type: 'image/jpeg' }]
+        : [];
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: item.name,
+        artist: item.genre || 'MYRADIO.FM',
+        album: CATEGORY_LABELS[item.category] || 'MYRADIO Digital',
+        artwork: artwork
+      });
+      navigator.mediaSession.playbackState = 'playing';
+      navigator.mediaSession.setActionHandler('play', () => {
+        if (item.type === 'youtube' && ytPlayer && ytReady) ytPlayer.playVideo();
+        else audio.play().catch(() => {});
+      });
+      navigator.mediaSession.setActionHandler('pause', () => {
+        if (item.type === 'youtube' && ytPlayer && ytReady) ytPlayer.pauseVideo();
+        else audio.pause();
+      });
+      navigator.mediaSession.setActionHandler('previoustrack', playPrev);
+      navigator.mediaSession.setActionHandler('nexttrack', playNext);
     }
 
     function filterCategory(cat, btnEl) {
