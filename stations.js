@@ -1,156 +1,23 @@
+// MYRADIO — lagu nonstop sahaja, tiada DJ cakap-cakap.
+// Semua stream disemak hidup pada 26 Dis 2026 (ffprobe / HTTP audio check).
 const RADIO_STATIONS = [
-  // ==========================================
-  // 80-90AN MALAYSIA (LAGU NONSTOP - RADIO SAHAJA, YOUTUBE DIBUANG)
-  // ==========================================
+  // ===== SLOW ROCK & ROCK KAPAK =====
+  { id:"slowrock90s", name:"Slow Rock 90s Malaysia", freq:"24/7", genre:"Rock Kapak & Slow Rock Tanpa DJ", category:"slowrock", lang:"Melayu", state:"Malaysia", codec:"MP3 128k", url:"https://stream.zeno.fm/hiut6cwfoneuv", type:"audio" },
+  { id:"gegarmuzik", name:"GeGar Muzik FM", freq:"24/7", genre:"Nonstop Nostalgia Melayu 80–90an", category:"slowrock", lang:"Melayu", state:"Malaysia", codec:"AAC 128k", url:"https://usa3.fastcast4u.com/proxy/gegarmuzikfm?mp=/1", type:"audio" },
+  { id:"mettaswaraslowrock", name:"Mettaswara Slow Rock", freq:"24/7", genre:"Slow Rock & Balada Menyentuh", category:"slowrock", lang:"Indonesia", state:"Indonesia", codec:"AAC 64k", url:"https://mettaswara.com:8700/slowrock", type:"audio" },
+  { id:"homebrew", name:"Homebrew Radio", freq:"24/7", genre:"Classic Rock & Easy Listening 70–90an", category:"slowrock", lang:"Indonesia / EN", state:"Indonesia", codec:"MP3", url:"https://radio.homebrew.my.id/listen/homebrew-radio/radio.mp3", type:"audio" },
 
+  // ===== NOSTALGIA 80–90AN =====
+  { id:"musicvault", name:"Music Vault FM", freq:"24/7", genre:"Lagu 80-an, 90-an & Retro Oldies", category:"nostalgia", lang:"Melayu / EN", state:"Malaysia", codec:"MP3 128k", url:"https://stream.zeno.fm/zqxbxkviipcvv", type:"audio" },
+  { id:"sbfmkenangan", name:"SB FM Tembang Kenangan", freq:"24/7", genre:"Tembang Kenangan & Classic Hits", category:"nostalgia", lang:"Indonesia", state:"Indonesia", codec:"MP3 128k", url:"https://stream.zeno.fm/d16n50mkzhhvv", type:"audio" },
+  { id:"mettatrowback80", name:"Mettaswara Throwback 80", freq:"24/7", genre:"Throwback Pop 80-an Nonstop", category:"nostalgia", lang:"Indonesia", state:"Indonesia", codec:"AAC 64k", url:"https://mettaswara.com:8700/mettatrow", type:"audio" },
+  { id:"mettaindogold", name:"Mettaswara Indo Gold", freq:"24/7", genre:"Lagu Emas Indonesia Sepanjang Masa", category:"nostalgia", lang:"Indonesia", state:"Indonesia", codec:"AAC 64k", url:"https://mettaswara.com:8700/disco", type:"audio" },
+  { id:"radiopensiunan", name:"Radio Pensiunan Nostalgia", freq:"24/7", genre:"Nostalgia & Evergreen Nonstop", category:"nostalgia", lang:"Indonesia / EN", state:"Indonesia", codec:"AAC 128k", url:"https://pu.klikhost.com/proxy/radiopensiunan/stream", type:"audio" },
+  { id:"suaralawas", name:"Suara Lawas FM", freq:"24/7", genre:"Lagu Lawas & Pop Kenangan", category:"nostalgia", lang:"Indonesia", state:"Indonesia", codec:"AAC 121k", url:"https://stream.zeno.fm/zmbfspmryyhvv", type:"audio" },
+  { id:"rri5", name:"RRI Channel 5 Musik", freq:"24/7", genre:"Musik 60-an hingga 2000-an", category:"nostalgia", lang:"Indonesia", state:"Indonesia", codec:"AAC+", url:"https://stream-node1.rri.co.id/streaming/41/8941/chlima.mp3", type:"audio" },
 
-
-  {
-    "id": "slowrock90s_stream",
-    "name": "Slow Rock 90s Malaysia",
-    "freq": "24/7",
-    "genre": "Rock Kapak & Slow Rock Tanpa DJ",
-    "category": "my8090",
-    "lang": "Melayu",
-    "state": "Malaysia",
-    "codec": "MP3",
-    "url": "https://stream.zeno.fm/hiut6cwfoneuv",
-    "type": "audio"
-  },
-  {
-    "id": "gegarmuzik",
-    "name": "GeGar Muzik FM",
-    "freq": "24/7",
-    "genre": "Nonstop Lagu Nostalgia Melayu 80an-90an",
-    "category": "my8090",
-    "lang": "Melayu",
-    "state": "Malaysia",
-    "codec": "AAC+",
-    "url": "https://usa3.fastcast4u.com/proxy/gegarmuzikfm?mp=/1",
-    "type": "audio"
-  },
-  {
-    "id": "musicvault",
-    "name": "Music Vault FM",
-    "freq": "24/7",
-    "genre": "Lagu 80-an, 90-an & Retro Oldies",
-    "category": "my8090",
-    "lang": "Melayu / EN",
-    "state": "Malaysia",
-    "codec": "MP3",
-    "url": "https://stream.zeno.fm/zqxbxkviipcvv",
-    "type": "audio"
-  },
-  {
-    "id": "anastation",
-    "name": "ANAstation Radio",
-    "freq": "24/7",
-    "genre": "Lagu Jiwang, Balada & Kenangan 90-an",
-    "category": "my8090",
-    "lang": "Melayu",
-    "state": "Malaysia",
-    "codec": "MP3",
-    "url": "https://stream.zeno.fm/tf79rp6qg48uv",
-    "type": "audio"
-  },
-
-  // ==========================================
-  // GALAU RADIO
-  // ==========================================
-  {
-    "id": "galaujikan",
-    "name": "Galau Jikan FM",
-    "freq": "WEB HD",
-    "genre": "Lagu Galau, Baper & Akustik Malam",
-    "category": "galau",
-    "lang": "Indonesia",
-    "state": "Indonesia",
-    "codec": "AAC",
-    "url": "https://radio.gjfm.my.id/listen/gjfm/siaran",
-    "type": "audio"
-  },
-  {
-    "id": "mettaswaraslowrock",
-    "name": "Mettaswara Slow Rock",
-    "freq": "WEB HD",
-    "genre": "Slow Rock Galau & Balada Menyentuh",
-    "category": "galau",
-    "lang": "Indonesia",
-    "state": "Indonesia",
-    "codec": "AAC",
-    "url": "https://mettaswara.com:8700/slowrock",
-    "type": "audio"
-  },
-  {
-    "id": "gajahmadafm",
-    "name": "Gajahmada FM",
-    "freq": "102.4 FM",
-    "genre": "Chill, Pop Melow & Lagu Teman Malam",
-    "category": "galau",
-    "lang": "Indonesia",
-    "state": "Semarang",
-    "codec": "AAC",
-    "url": "https://server.radioimeldafm.co.id/radio/8040/gajahmadafm",
-    "type": "audio"
-  },
-  {
-    "id": "classynetradio",
-    "name": "Classy NetRadio",
-    "freq": "WEB HD",
-    "genre": "Easy Listening, Akustik & Lagu Syahdu",
-    "category": "galau",
-    "lang": "Indonesia",
-    "state": "Padang",
-    "codec": "AAC",
-    "url": "https://streaming.classynetradio.com:8000/classySD",
-    "type": "audio"
-  },
-  {
-    "id": "imeldafm",
-    "name": "Imelda FM",
-    "freq": "104.4 FM",
-    "genre": "Classic Hits, Cinta & Kenangan",
-    "category": "galau",
-    "lang": "Indonesia",
-    "state": "Semarang",
-    "codec": "MP3",
-    "url": "https://server.radioimeldafm.co.id:8030/imeldafm",
-    "type": "audio"
-  },
-  {
-    "id": "goldenhitsfm",
-    "name": "Golden Hits FM",
-    "freq": "WEB HD",
-    "genre": "Lagu Cinta & Kenangan Sepanjang Masa",
-    "category": "galau",
-    "lang": "Indonesia",
-    "state": "Indonesia",
-    "codec": "AAC+",
-    "url": "https://i.klikhost.com:9134/stream",
-    "type": "audio"
-  },
-  {
-    "id": "radiokita",
-    "name": "Radio Kita Tasikmalaya",
-    "freq": "WEB HD",
-    "genre": "Pop Melow, Nostalgia & Rindu",
-    "category": "galau",
-    "lang": "Indonesia",
-    "state": "Tasikmalaya",
-    "codec": "AAC",
-    "url": "https://stream.radiokita.my.id/listen/radiokita/radiokita",
-    "type": "audio"
-  },
-  {
-    "id": "suarasalira",
-    "name": "Suara Salira",
-    "freq": "WEB HD",
-    "genre": "Hits Indonesia, Balada & Kenangan",
-    "category": "galau",
-    "lang": "Indonesia",
-    "state": "Tasikmalaya",
-    "codec": "AAC",
-    "url": "https://live.suarasalira.com/listen/suarasalira/stream",
-    "type": "audio"
-  }
+  // ===== GALAU / JIWANG =====
+  { id:"anastation", name:"ANAstation Radio", freq:"24/7", genre:"Lagu Jiwang, Balada & Kenangan", category:"galau", lang:"Melayu", state:"Malaysia", codec:"MP3 128k", url:"https://stream.zeno.fm/tf79rp6qg48uv", type:"audio" },
+  { id:"mettaswararelax", name:"Mettaswara Relax", freq:"24/7", genre:"Pop Relax & Lagu Teman Malam", category:"galau", lang:"Indonesia", state:"Indonesia", codec:"AAC 64k", url:"https://mettaswara.com:8700/metta", type:"audio" },
+  { id:"classynetradio", name:"Classy NetRadio", freq:"24/7", genre:"All Time Favorites, Easy Listening 24/7", category:"galau", lang:"Indonesia / EN", state:"Indonesia", codec:"AAC 80k", url:"https://streaming.classynetradio.com:8000/classySD", type:"audio" }
 ];

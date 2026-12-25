@@ -1,17 +1,1 @@
-{
-  "name": "MYRADIO.FM | Lagu 80-90an Malaysia & Galau",
-  "short_name": "MYRADIO",
-  "description": "Pemain Lagu 80-90an Malaysia (Tanpa DJ) dan Galau Radio",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#0b0d10",
-  "theme_color": "#0b0d10",
-  "orientation": "any",
-  "icons": [
-    {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0d10'/><rect x='8' y='8' width='84' height='84' rx='18' fill='none' stroke='%23ff5a1f' stroke-width='4'/><circle cx='50' cy='50' r='16' fill='%23ff5a1f'/><circle cx='50' cy='50' r='28' fill='none' stroke='%23f3f5f7' stroke-width='3' stroke-dasharray='12 8'/></svg>",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml"
-    }
-  ]
-}
+{"background_color":"#08090c","description":"Slow rock, rock kapak dan nostalgia 80-90an nonstop, tiada DJ","display":"standalone","icons":[{"sizes":"192x192 512x512","src":"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2308090c'/><rect x='8' y='8' width='84' height='84' rx='18' fill='none' stroke='%23d4a94e' stroke-width='4'/><circle cx='50' cy='50' r='14' fill='%23d4a94e'/><circle cx='50' cy='50' r='27' fill='none' stroke='%23f5f1e8' stroke-width='3' stroke-dasharray='12 8'/></svg>","type":"image/svg+xml"}],"name":"MYRADIO — Slow Rock & Nostalgia Nonstop","orientation":"any","short_name":"MYRADIO","start_url":"./index.html","theme_color":"#08090c"}
