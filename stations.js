@@ -19,5 +19,11 @@ const RADIO_STATIONS = [
   // ===== GALAU / JIWANG =====
   { id:"anastation", name:"ANAstation Radio", freq:"24/7", genre:"Lagu Jiwang, Balada & Kenangan", category:"galau", lang:"Melayu", state:"Malaysia", codec:"MP3 128k", url:"https://stream.zeno.fm/tf79rp6qg48uv", type:"audio" },
   { id:"mettaswararelax", name:"Mettaswara Relax", freq:"24/7", genre:"Pop Relax & Lagu Teman Malam", category:"galau", lang:"Indonesia", state:"Indonesia", codec:"AAC 64k", url:"https://mettaswara.com:8700/metta", type:"audio" },
-  { id:"classynetradio", name:"Classy NetRadio", freq:"24/7", genre:"All Time Favorites, Easy Listening 24/7", category:"galau", lang:"Indonesia / EN", state:"Indonesia", codec:"AAC 80k", url:"https://streaming.classynetradio.com:8000/classySD", type:"audio" }
+  { id:"classynetradio", name:"Classy NetRadio", freq:"24/7", genre:"All Time Favorites, Easy Listening 24/7", category:"galau", lang:"Indonesia / EN", state:"Indonesia", codec:"AAC 80k", url:"https://streaming.classynetradio.com:8000/classySD", type:"audio" },
+
+  // ===== 2000s ENGLISH & EUROBEAT (disemak hidup 1 Jan 2027) =====
+  { id:"hitfm2000s", name:"Hit FM 2000s Hits", freq:"24/7", genre:"2000s English Hits Nonstop", category:"dance", lang:"English", state:"International", codec:"AAC 128k", url:"https://radio3.dixi.md/listen/hit_fm_2000s_hits/hitfm2000hit128.aac", type:"audio" },
+  { id:"absolute00s", name:"Absolute Radio 00s", freq:"24/7", genre:"2000s Pop & Rock Anthems Nonstop", category:"dance", lang:"English", state:"UK", codec:"AAC 128k", url:"https://stream-ar.hellorayo.co.uk/absolute00shigh.aac", type:"audio" },
+  { id:"eurobeatlaut", name:"Eurobeat Radio", freq:"24/7", genre:"Eurobeat Nonstop — Initial D Style", category:"dance", lang:"English / JP", state:"International", codec:"MP3 128k", url:"https://eurobeat.stream.laut.fm/eurobeat", type:"audio" },
+  { id:"nightkidseurobeat", name:"Night Kids Eurobeats", freq:"24/7", genre:"Eurobeat Racing Nonstop", category:"dance", lang:"English / JP", state:"International", codec:"MP3 128k", url:"https://night-kids-eurobeats.stream.laut.fm/night-kids-eurobeats", type:"audio" }
 ];

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'myradio-cache-v15';
+const CACHE_NAME = 'myradio-cache-v16';
 const ASSETS = ['./', './index.html', './manifest.json', './stations.js'];
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
